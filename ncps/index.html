@@ -96,14 +96,12 @@
 
   /* Gallery */
   .work{background:var(--paper);padding:88px 0}
-  .grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:14px}
-  .grid figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#dfe5ee}
-  .grid img{width:100%;height:100%;object-fit:cover}
-  .grid figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,33,64,.82);color:#fff;font-size:13px;padding:4px 10px;border-radius:5px}
-  .g1{grid-column:span 3;grid-row:span 3}
-  .g2{grid-column:span 3;grid-row:span 2}
-  .g3{grid-column:span 3;grid-row:span 1}
-  .g5{grid-column:span 6;grid-row:span 1}
+  /* Justified rows: each photo keeps its own shape, nothing is cropped */
+  .rows{display:grid;gap:14px}
+  .row{display:flex;gap:14px}
+  .row figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#dfe5ee;flex:var(--ar) 1 0;aspect-ratio:var(--ar)}
+  .row img{width:100%;height:100%;object-fit:cover}
+  .row figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,33,64,.82);color:#fff;font-size:13px;padding:4px 10px;border-radius:5px}
 
   /* Zone */
   .zone{padding:88px 0}
@@ -150,10 +148,8 @@
     .reasons .wrap,.zone .wrap,.contact .wrap{grid-template-columns:1fr;gap:28px}
     .svc{grid-template-columns:1fr}
     .head{flex-direction:column;align-items:start}
-    .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
-    .g1,.g2{grid-column:span 2;grid-row:span 2}
-    .g3{grid-column:span 2;grid-row:span 1}
-    .g5{grid-column:span 2}
+    .row{flex-direction:column}
+    .row figure{flex:none;width:100%}
   }
   @media (max-width:640px){
     body{font-size:17px;padding-bottom:68px}
@@ -204,7 +200,7 @@
       </div>
     </div>
     <figure class="hero-photo" style="margin:0">
-      <img src="img/toit-panneaux.jpg" alt="Toiture équipée de panneaux photovoltaïques et d'un chauffe-eau solaire, entourée de palmiers" fetchpriority="high">
+      <img src="img/toit-panneaux.jpg" style="object-position:22% 50%" alt="Toiture équipée de panneaux photovoltaïques et d'un chauffe-eau solaire, entourée de palmiers" fetchpriority="high">
       <figcaption>Chantier à Koutio, Dumbéa</figcaption>
     </figure>
   </section>
@@ -265,11 +261,15 @@
         <h2 id="chantiers-t">Sur nos chantiers</h2>
         <p>Quelques interventions publiées sur notre page Facebook.</p>
       </div>
-      <div class="grid">
-        <figure class="g1"><img src="img/panneaux-lagon.jpg" alt="Rangées de panneaux solaires sur un toit en tôle, avec le lagon et les montagnes en arrière-plan" loading="lazy"></figure>
-        <figure class="g2"><img src="img/brosse-chantier.jpg" alt="Perche et brosse de nettoyage sur une rangée de panneaux photovoltaïques" loading="lazy"><figcaption>Nettoyage à la perche</figcaption></figure>
-        <figure class="g3"><img src="img/panneaux-ciel.jpg" alt="Panneaux photovoltaïques propres qui reflètent le ciel" loading="lazy"></figure>
-        <figure class="g5"><img src="img/toiture-tole.jpg" alt="Grande toiture en tôle verte couverte de panneaux solaires" loading="lazy"></figure>
+      <div class="rows">
+        <div class="row">
+          <figure style="--ar:.75"><img src="img/panneaux-lagon.jpg" alt="Rangées de panneaux solaires sur un toit en tôle, avec le lagon et les montagnes en arrière-plan" loading="lazy"></figure>
+          <figure style="--ar:1.885"><img src="img/panneaux-ciel.jpg" alt="Panneaux photovoltaïques propres qui reflètent le ciel" loading="lazy"></figure>
+        </div>
+        <div class="row">
+          <figure style="--ar:4.083"><img src="img/toiture-tole.jpg" alt="Grande toiture en tôle verte couverte de panneaux solaires" loading="lazy"></figure>
+          <figure style="--ar:2.753"><img src="img/brosse-chantier.jpg" alt="Perche et brosse de nettoyage sur une rangée de panneaux photovoltaïques" loading="lazy"><figcaption>Nettoyage à la perche</figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
