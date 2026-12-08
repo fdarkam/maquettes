@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Les Délices de Ferry, pastry shop and ice cream on Les Quais, Nouméa (mockup)</title>
+<meta name="description" content="Homepage mockup prepared by Kazao for Les Délices de Ferry, English version.">
+<link rel="icon" href="../img/logo.png">
+<link rel="alternate" hreflang="fr" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f8f1e7; --cream-2:#f1e5d4; --choc:#2a1c15; --choc-2:#4a3428; --muted:#7a6457;
+    --rasp:#b3305a; --rasp-2:#962449; --rose:#f6dfe3; --line:#e4d5c1; --white:#fffdf9;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Figtree",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--choc);background:var(--cream)}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0;font-variation-settings:"opsz" 96}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  section{scroll-margin-top:84px}
+
+  .notice{background:var(--choc);color:#f1e5d4;font-size:14px;text-align:center;padding:8px 16px}
+  .notice a{color:#fff;font-weight:700}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(248,241,231,.95);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:22px;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:54px;height:54px;border-radius:50%}
+  .brand span{font-family:"Fraunces",serif;font-size:22px;font-weight:600;font-style:italic}
+  nav{margin-left:auto;display:flex;gap:26px;font-weight:600;font-size:16px}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--rasp)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16.5px;text-decoration:none;border:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+  .btn-rasp{background:var(--rasp);color:#fff}
+  .btn-rasp:hover{background:var(--rasp-2)}
+  .btn-line{border-color:var(--choc);color:var(--choc)}
+  .btn-line:hover{background:var(--choc);color:var(--cream)}
+  .btn:focus-visible,a:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}
+  .tel{white-space:nowrap}
+
+  /* Hero */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:64px 0 80px}
+  .eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rasp)}
+  .hero h1{font-size:clamp(42px,5.6vw,76px);margin:16px 0 22px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--rasp)}
+  .lede{font-size:clamp(18px,1.6vw,21px);color:var(--choc-2);max-width:31em;margin:0 0 28px}
+  .open{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px;margin-bottom:26px}
+  .open i{width:9px;height:9px;border-radius:50%;background:#3a9d5d;display:inline-block}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .pics{position:relative;justify-self:end;width:min(440px,100%)}
+  .pics .main{border-radius:220px 220px var(--r) var(--r);overflow:hidden;aspect-ratio:3/4.4;background:var(--cream-2)}
+  .pics .main img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  .pics .small{position:absolute;left:-70px;bottom:-34px;width:190px;border-radius:var(--r);overflow:hidden;border:6px solid var(--cream);box-shadow:0 18px 40px -18px rgba(42,28,21,.45)}
+  .pics .small img{aspect-ratio:1;object-fit:cover;width:100%}
+  .pics figcaption{position:absolute;right:14px;top:18px;background:var(--white);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+
+  /* Nouveautés */
+  .news{background:var(--white);padding:88px 0;border-block:1px solid var(--line)}
+  .news-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+  .news-head h2{font-size:clamp(34px,4vw,54px)}
+  .tag{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rasp)}
+  .news-head p{max-width:26em;color:var(--muted);margin:0}
+  .news-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:stretch}
+  .feature{position:relative;border-radius:var(--r);overflow:hidden;min-height:460px;color:#fff}
+  .feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .feature div{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(to top,rgba(30,18,12,.85),rgba(30,18,12,0))}
+  .feature h3{font-size:34px;font-style:italic}
+  .feature p{margin:6px 0 0;color:#f3e7dc}
+  .ice{display:flex;flex-direction:column}
+  .ice h3{font-size:32px;margin-bottom:6px}
+  .ice > p{color:var(--muted);margin:0 0 18px}
+  .flavours{list-style:none;padding:0;margin:0;border-top:2px solid var(--choc)}
+  .flavours li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .flavours b{font-family:"Fraunces",serif;font-size:24px;font-weight:600}
+  .flavours span{grid-column:1;color:var(--choc-2)}
+  .flavours em{grid-row:1/span 2;grid-column:2;align-self:center;font-style:normal;font-size:14px;font-weight:700;color:var(--rasp);background:var(--rose);border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .where{margin-top:auto;padding-top:22px;font-size:16px;color:var(--choc-2)}
+  .where strong{color:var(--choc)}
+
+  /* Vitrine */
+  .vitrine{padding:96px 0}
+  .vitrine .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .vitrine h2{font-size:clamp(34px,4vw,52px);margin-bottom:28px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .cols h3{font-size:26px;font-style:italic;color:var(--rasp);margin-bottom:10px}
+  .cols ul{list-style:none;padding:0;margin:0}
+  .cols li{padding:9px 0;border-bottom:1px dashed #d8c4ab;font-weight:500}
+  .vitrine .photo{border-radius:var(--r);overflow:hidden}
+  .vitrine .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .strip img{border-radius:10px;aspect-ratio:1;object-fit:cover;width:100%}
+
+  /* Infos */
+  .infos{background:var(--choc);color:var(--cream);padding:88px 0}
+  .infos h2{font-size:clamp(34px,4vw,52px);margin-bottom:36px}
+  .infos-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+  .infos h3{font-size:22px;margin-bottom:12px;color:#fff}
+  table{border-collapse:collapse;width:100%;font-size:17px}
+  td{padding:9px 0;border-bottom:1px solid rgba(248,241,231,.14)}
+  td:last-child{text-align:right;font-weight:600;color:#fff}
+  tr.today td{color:#ffd6e0}
+  .infos p{margin:0 0 14px;color:#e6d8c6}
+  .infos .big{font-family:"Fraunces",serif;font-size:34px;color:#fff;text-decoration:none;display:inline-block;margin:4px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chips span{border:1px solid rgba(248,241,231,.3);border-radius:999px;padding:5px 12px;font-size:15px}
+  .map{border-radius:var(--r);overflow:hidden;min-height:300px;background:#3b2a21}
+  .map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+
+  .cruise{background:var(--rose);border-bottom:1px solid #ecc6cf}
+  .cruise .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:18px 0}
+  .cruise strong{font-family:"Fraunces",serif;font-size:22px;white-space:nowrap}
+  .cruise p{margin:0;font-size:16.5px}
+  .cruise a{font-weight:700;color:var(--rasp-2);white-space:nowrap}
+  .lang{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;color:var(--choc);background:var(--white)}
+  .lang:hover{border-color:var(--choc)}
+  .hero-cruise{margin:0 0 26px;background:var(--rose);border-radius:var(--r);padding:16px 20px;max-width:34em}
+  .hero-cruise b{display:block;font-family:"Fraunces",serif;font-size:21px;margin-bottom:2px}
+  .hero-cruise p{margin:0;font-size:16.5px}
+
+  footer{padding:36px 0;font-size:15px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+  footer .social a{margin-right:16px;font-weight:600;color:var(--choc)}
+
+  .mbar{display:none}
+
+  @media (max-width:980px){
+    nav{display:none}
+    .hero .wrap,.vitrine .wrap{grid-template-columns:1fr;gap:40px}
+    .pics{justify-self:center}
+    .pics .small{left:-16px;width:150px}
+    .news-grid{grid-template-columns:1fr}
+    .news-head{flex-direction:column;align-items:start}
+    .infos-grid{grid-template-columns:1fr 1fr}
+    .map{grid-column:1/-1}
+    .cruise .wrap{grid-template-columns:1fr;gap:6px;padding:16px 0}
+  }
+  @media (max-width:640px){
+    body{font-size:17px;padding-bottom:68px}
+    .bar{height:66px}
+    .brand img{width:46px;height:46px}
+    .brand span{font-size:19px}
+    .bar .btn{display:none}
+    .lang{margin-left:auto}
+    .hero .wrap{padding:36px 0 64px}
+    .cols{grid-template-columns:1fr}
+    .infos-grid{grid-template-columns:1fr}
+    .feature{min-height:380px}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px;background:var(--cream);border-top:1px solid var(--line)}
+    .mbar .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="notice" lang="fr">Maquette préparée par <a href="https://kazao.nc">Kazao</a> pour Les Délices de Ferry, version anglaise. Aperçu non publié, les textes et les photos sont à valider ensemble.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Les Délices de Ferry, home">
+      <img src="../img/logo.png" alt="">
+      <span>Les Délices de Ferry</span>
+    </a>
+    <nav aria-label="Main menu">
+      <a href="#cruise">Cruise passengers</a>
+      <a href="#new">New</a>
+      <a href="#counter">In store</a>
+      <a href="#info">Hours &amp; location</a>
+    </nav>
+    <a class="lang" href="../" hreflang="fr" lang="fr" title="Version française">FR</a>
+    <a class="btn btn-rasp tel" href="tel:+687309070">+687 30&nbsp;90&nbsp;70</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Artisan pastry &amp; ice cream · Les Quais, Nouméa</span>
+        <h1>Pastries, homemade ice cream and coffee, <em>by the water</em></h1>
+        <p class="lede">Croissants, macarons, tarts, petits fours, sandwiches and breakfast. Eat in on the terrace or take away, on Quai Ferry.</p>
+        <div class="hero-cruise" id="cruise">
+          <b>Cruise passengers</b>
+          <p>Show your cruise card: buy 1 sandwich or quiche and 1 pastry, and get a free can or bottle of water.</p>
+        </div>
+        <div class="open" id="open"><i></i><span>Open every day from 6 am (7 am on Sundays)</span></div>
+        <div class="cta">
+          <a class="btn btn-rasp" href="#info">Hours &amp; location</a>
+          <a class="btn btn-line tel" href="tel:+687309070">Call +687 30&nbsp;90&nbsp;70</a>
+        </div>
+      </div>
+      <figure class="pics" style="margin:0">
+        <div class="main"><img src="../img/cafe-glace-lagon.jpg" alt="Iced coffee on a terrace table facing the sea" fetchpriority="high"></div>
+        <div class="small"><img src="../img/entremets-carre.jpg" alt="Entremets topped with cream and a square of chocolate"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="news" id="new" aria-labelledby="news-t">
+    <div class="wrap">
+      <div class="news-head">
+        <div>
+          <span class="tag">New · November 2026</span>
+          <h2 id="news-t">Just out of our kitchen</h2>
+        </div>
+        <p>Our latest creations, updated with every new treat.</p>
+      </div>
+      <div class="news-grid">
+        <article class="feature">
+          <img src="../img/courchevel.jpg" alt="The Courchevel, a dessert topped with raspberries" loading="lazy">
+          <div>
+            <h3>Le Courchevel</h3>
+            <p>A fresh, indulgent dessert to delight your taste buds.</p>
+          </div>
+        </article>
+        <article class="ice">
+          <h3>Three new ice creams</h3>
+          <p>Our latest frozen creations, in 275&nbsp;ml tubs.</p>
+          <ul class="flavours">
+            <li><b>Vanilla macadamia</b><span>Smooth vanilla with crunchy macadamia nuts.</span><em>New</em></li>
+            <li><b>Vanilla stracciatella</b><span>Creamy vanilla with chocolate chips.</span><em>New</em></li>
+            <li><b>Creamy cheese raspberry</b><span>Crunchy crumble and fresh raspberry.</span><em>New</em></li>
+          </ul>
+          <p class="where">Our ice creams are waiting for you at the shop on <strong>Quai Ferry</strong>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="vitrine" id="counter" aria-labelledby="vitrine-t">
+    <div class="wrap">
+      <div>
+        <h2 id="vitrine-t">What you'll find in store</h2>
+        <div class="cols">
+          <div>
+            <h3>Sweet</h3>
+            <ul>
+              <li>Artisan pastries</li>
+              <li>Croissants and pains au chocolat</li>
+              <li>Macarons and petits fours</li>
+              <li>Tarts</li>
+              <li>Homemade ice cream</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Savoury</h3>
+            <ul>
+              <li>Sandwiches</li>
+              <li>Quiches</li>
+              <li>Speciality breads</li>
+              <li>Breakfast</li>
+              <li>Brunch</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="photo"><img src="../img/vitrine.jpg" alt="The Les Délices de Ferry shop front on Les Quais" loading="lazy"></div>
+        <div class="strip">
+          <img src="../img/viennoiserie.jpg" alt="Pastry served at a table" loading="lazy">
+          <img src="../img/entremets-carre.jpg" alt="Entremets" loading="lazy">
+          <img src="../img/cafe-glace-lagon.jpg" alt="Iced coffee facing the sea" loading="lazy" style="object-position:50% 60%">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="infos" id="info" aria-labelledby="infos-t">
+    <div class="wrap">
+      <h2 id="infos-t">Hours &amp; location</h2>
+      <div class="infos-grid">
+        <div>
+          <h3>Opening hours</h3>
+          <table id="hours">
+            <tr data-d="1"><td>Monday</td><td>6 am – 6 pm</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>6 am – 6 pm</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>6 am – 6 pm</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>6 am – 6 pm</td></tr>
+            <tr data-d="5"><td>Friday</td><td>6 am – 6 pm</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>6 am – 6 pm</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>7 am – 6 pm</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Find us</h3>
+          <p>Les Quais shopping arcade<br>Building B, rue Jules Ferry<br>98800 Nouméa, New Caledonia</p>
+          <a class="big tel" href="tel:+687309070">+687 30&nbsp;90&nbsp;70</a>
+          <p><a href="mailto:lesdelicesdeferry@gmail.com">lesdelicesdeferry@gmail.com</a></p>
+          <div class="chips"><span>Eat in</span><span>Takeaway</span><span>Terrace</span><span>Wi-Fi</span><span>Pets on a leash welcome on the terrace</span><span>Cards &amp; contactless</span></div>
+        </div>
+        <div class="map">
+          <iframe title="Map to Les Délices de Ferry" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Les+D%C3%A9lices+de+Ferry,+Rue+Jules+Ferry,+Noum%C3%A9a&z=17&hl=en&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong style="color:var(--choc)">Les Délices de Ferry</strong> · Artisan pastry &amp; ice cream · Les Quais, Nouméa</span>
+    <span class="social"><a href="https://www.facebook.com/profile.php?id=100088518214239">Facebook</a><a href="https://www.instagram.com/lesdelicesdeferry/">Instagram</a></span>
+    <span>Website by <a href="https://kazao.nc">Kazao</a></span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-line tel" href="tel:+687309070">Call</a>
+  <a class="btn btn-rasp" href="#info">Hours</a>
+</div>
+
+<script>
+  // Highlight today's line and show open / closed, in Nouméa time (UTC+11).
+  (function () {
+    var now = new Date(Date.now() + 11 * 3600 * 1000);
+    var d = now.getUTCDay(), h = now.getUTCHours() + now.getUTCMinutes() / 60;
+    var row = document.querySelector('#hours tr[data-d="' + d + '"]');
+    if (row) row.className = 'today';
+    var start = d === 0 ? 7 : 6, isOpen = h >= start && h < 18;
+    var box = document.getElementById('open');
+    box.querySelector('span').textContent = isOpen
+      ? 'Open now, until 6 pm'
+      : 'Closed right now. Opens at ' + (((d + (h >= 18 ? 1 : 0)) % 7) === 0 ? '7' : '6') + ' am';
+    box.querySelector('i').style.background = isOpen ? '#3a9d5d' : '#c0392b';
+  })();
+</script>
+</body>
+</html>
