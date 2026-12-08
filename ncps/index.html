@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NCPS, nettoyage de panneaux solaires en Nouvelle-Calédonie (maquette)</title>
+<meta name="description" content="Maquette de page d'accueil préparée par Kazao pour NCPS, Nettoyage Calédonien de Panneaux Solaires.">
+<link rel="icon" href="img/logo-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2140; --navy-2:#12305a; --ink:#0f1d2e; --muted:#53627a;
+    --paper:#f5f7fa; --line:#dfe5ee; --white:#fff;
+    --sun:#f28c1b; --sun-2:#d9740a; --sun-soft:#fff1e0;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white)}
+  h1,h2,h3,.brand b{font-family:"Archivo",sans-serif;font-stretch:88%;line-height:1.08;letter-spacing:-.01em;margin:0}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+  /* Maquette notice */
+  .notice{background:#fbf3e4;color:#6b4a12;font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid #efdcb8}
+  .notice a{font-weight:700}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:24px;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:44px;height:auto}
+  .brand b{display:block;font-size:30px;font-weight:900;color:var(--navy);letter-spacing:.02em}
+  .brand small{display:block;font-size:12.5px;color:var(--muted);line-height:1.2;max-width:190px}
+  nav{margin-left:auto;display:flex;gap:26px;font-weight:600;font-size:16px}
+  nav a{text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--sun-2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .btn-sun{background:var(--sun);color:#1b1105}
+  .btn-sun:hover{background:var(--sun-2);color:#fff}
+  .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .tel{white-space:nowrap}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--navy);color:#fff}
+  .hero-text{padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) clamp(48px,6vw,80px) max(20px,calc((100vw - 1180px)/2))}
+  .eyebrow{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+  .hero h1{font-size:clamp(38px,4.6vw,62px);font-weight:900;margin:18px 0 22px}
+  .hero h1 em{white-space:nowrap}
+  .hero h1 em{font-style:normal;color:var(--sun)}
+  .hero p.lede{font-size:clamp(18px,1.6vw,21px);color:#d6e0ee;max-width:34em;margin:0 0 32px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px}
+  .proof{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:28px;flex-wrap:wrap;font-size:16px;color:#c3d0e2}
+  .proof strong{display:block;color:#fff;font-family:"Archivo",sans-serif;font-stretch:88%;font-size:22px}
+  .hero-photo{position:relative;min-height:440px}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(11,33,64,.82);color:#fff;font-size:14px;padding:6px 12px;border-radius:6px}
+
+  /* Reasons */
+  .reasons{background:var(--sun-soft)}
+  .reasons .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center;padding:72px 0}
+  .reasons h2{font-size:clamp(30px,3.4vw,44px);color:var(--navy)}
+  .reasons p{color:#5b4a35;margin:16px 0 0}
+  .reasons ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--navy)}
+  .reasons li{padding:22px 18px 22px 0;border-bottom:1px solid #ecd3b2;font-weight:700;font-size:20px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+  .reasons li span{font-family:"Archivo",sans-serif;font-stretch:80%;font-weight:800;color:var(--sun-2);font-size:16px}
+
+  /* Services */
+  section{scroll-margin-top:90px}
+  .services{padding:88px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+  .head h2{font-size:clamp(32px,3.6vw,48px);color:var(--navy);max-width:16em}
+  .head p{max-width:30em;color:var(--muted);margin:0}
+  .svc{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+  .card{background:var(--paper);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:16/8;object-fit:cover}
+  .card .in{padding:26px 28px 30px}
+  .card h3{font-size:28px;color:var(--navy);margin-bottom:10px}
+  .card p{margin:0;color:#34435a}
+  .who{background:var(--navy);color:#fff;border-radius:var(--r);padding:30px 30px 34px;display:flex;flex-direction:column}
+  .who h3{font-size:28px;margin-bottom:6px}
+  .who p{color:#c3d0e2;margin:0 0 18px}
+  .who ul{list-style:none;padding:0;margin:0}
+  .who li{padding:16px 0;border-top:1px solid rgba(255,255,255,.14);font-size:20px;font-weight:700}
+  .who li small{display:block;font-weight:400;font-size:16px;color:#aebcd1}
+  .who .note{margin-top:auto;padding-top:22px;font-size:16px;color:#ffd8a8}
+  .svc-side{display:grid;gap:28px;grid-template-rows:auto 1fr}
+
+  /* Gallery */
+  .work{background:var(--paper);padding:88px 0}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:14px}
+  .grid figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#dfe5ee}
+  .grid img{width:100%;height:100%;object-fit:cover}
+  .grid figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,33,64,.82);color:#fff;font-size:13px;padding:4px 10px;border-radius:5px}
+  .g1{grid-column:span 3;grid-row:span 3}
+  .g2{grid-column:span 3;grid-row:span 2}
+  .g3{grid-column:span 3;grid-row:span 1}
+  .g5{grid-column:span 6;grid-row:span 1}
+
+  /* Zone */
+  .zone{padding:88px 0}
+  .zone .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+  .zone h2{font-size:clamp(32px,3.6vw,46px);color:var(--navy)}
+  .zone p{color:var(--muted)}
+  .towns{display:flex;flex-wrap:wrap;gap:10px}
+  .towns span{border:2px solid var(--navy);border-radius:999px;padding:10px 18px;font-weight:700;color:var(--navy);font-size:18px}
+  .towns span.base{background:var(--navy);color:#fff}
+
+  /* Contact */
+  .contact{background:var(--navy);color:#fff;padding:88px 0}
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
+  .contact h2{font-size:clamp(34px,3.8vw,50px)}
+  .contact .lead{color:#c3d0e2;margin:16px 0 28px}
+  .steps{list-style:none;padding:0;margin:0 0 30px;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);color:#e3eaf4}
+  .steps li::before{content:counter(s);font-family:"Archivo",sans-serif;font-weight:900;color:var(--sun);font-size:22px;min-width:18px}
+  .direct a{display:block;text-decoration:none;margin-bottom:10px}
+  .direct .big{font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:900;font-size:40px;color:var(--sun)}
+  .direct .mail{font-size:20px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:4px}
+  form{background:#fff;color:var(--ink);border-radius:var(--r);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  form h3{grid-column:1/-1;font-size:24px;color:var(--navy)}
+  label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+  label.full{grid-column:1/-1}
+  input,select,textarea{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #c9d3e1;border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
+  textarea{min-height:110px;resize:vertical}
+  form .btn{grid-column:1/-1;justify-self:start}
+  .formnote{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0}
+  .sent{grid-column:1/-1;background:var(--sun-soft);border-radius:8px;padding:12px 14px;font-size:15px;display:none}
+
+  footer{background:#071629;color:#9fb0c8;font-size:15px;padding:28px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+  footer a{color:#dbe4f1}
+
+  /* Mobile call bar */
+  .mbar{display:none}
+
+  @media (max-width:980px){
+    nav{display:none}
+    .hero{grid-template-columns:1fr}
+    .hero-text{padding:44px 20px 40px}
+    .hero-photo{min-height:300px;order:-1}
+    .reasons .wrap,.zone .wrap,.contact .wrap{grid-template-columns:1fr;gap:28px}
+    .svc{grid-template-columns:1fr}
+    .head{flex-direction:column;align-items:start}
+    .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+    .g1,.g2{grid-column:span 2;grid-row:span 2}
+    .g3{grid-column:span 2;grid-row:span 1}
+    .g5{grid-column:span 2}
+  }
+  @media (max-width:640px){
+    body{font-size:17px;padding-bottom:68px}
+    .bar{height:64px}
+    .brand small{display:none}
+    .bar .btn{display:none}
+    .reasons ol{grid-template-columns:1fr}
+    form{grid-template-columns:1fr;padding:22px}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+    .mbar .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="notice">Maquette préparée par <a href="https://kazao.nc">Kazao</a> pour NCPS. Aperçu non publié, les textes et les photos sont à valider ensemble.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="NCPS, accueil">
+      <img src="img/logo-icone.png" alt="">
+      <span><b>NCPS</b><small>Nettoyage Calédonien de Panneaux Solaires</small></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <a href="#prestations">Prestations</a>
+      <a href="#chantiers">Chantiers</a>
+      <a href="#zone">Zone d'intervention</a>
+      <a href="#devis">Contact</a>
+    </nav>
+    <a class="btn btn-sun" href="#devis">Devis gratuit</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Votre spécialiste local</span>
+      <h1>Nettoyage de panneaux solaires en <em>Nouvelle-Calédonie</em></h1>
+      <p class="lede">Panneaux photovoltaïques et chauffe-eau solaires, chez les particuliers comme chez les professionnels. Nous sommes basés à Ducos et nous intervenons sur toute la Grande Terre.</p>
+      <div class="cta">
+        <a class="btn btn-sun" href="#devis">Demander un devis gratuit</a>
+        <a class="btn btn-line tel" href="tel:+687819081">Appeler le 81&nbsp;90&nbsp;81</a>
+      </div>
+      <div class="proof">
+        <div><strong>Devis gratuit</strong>par téléphone ou par e-mail</div>
+        <div><strong>100&nbsp;% de recommandations</strong>sur Facebook (9 avis)</div>
+      </div>
+    </div>
+    <figure class="hero-photo" style="margin:0">
+      <img src="img/toit-panneaux.jpg" alt="Toiture équipée de panneaux photovoltaïques et d'un chauffe-eau solaire, entourée de palmiers" fetchpriority="high">
+      <figcaption>Chantier à Koutio, Dumbéa</figcaption>
+    </figure>
+  </section>
+
+  <section class="reasons" aria-labelledby="pourquoi">
+    <div class="wrap">
+      <div>
+        <h2 id="pourquoi">Pour des panneaux qui rayonnent de propreté</h2>
+        <p>Poussière, pollen, fientes : un panneau encrassé capte moins de lumière. Un nettoyage régulier l'aide à rester efficace.</p>
+      </div>
+      <ol>
+        <li><span>01</span>Maintenir l'efficacité énergétique</li>
+        <li><span>02</span>Augmenter les rendements</li>
+        <li><span>03</span>Accroître la longévité</li>
+        <li><span>04</span>Faire des économies</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="services" id="prestations">
+    <div class="wrap">
+      <div class="head">
+        <h2>Ce que nous nettoyons</h2>
+        <p>Une seule spécialité, les installations solaires. Dites-nous ce que vous avez sur le toit, nous vous envoyons un devis gratuit.</p>
+      </div>
+      <div class="svc">
+        <article class="card">
+          <img src="img/brosse-panneaux.jpg" alt="Brosses rotatives de nettoyage posées sur des panneaux photovoltaïques">
+          <div class="in">
+            <h3>Panneaux photovoltaïques</h3>
+            <p>Nettoyage de vos panneaux avec des brosses adaptées, sur les toitures de maisons, de bâtiments professionnels et de fermes solaires.</p>
+          </div>
+        </article>
+        <div class="svc-side">
+          <article class="card">
+            <div class="in">
+              <h3>Chauffe-eau solaires</h3>
+              <p>Nous nettoyons aussi les capteurs des chauffe-eau solaires, pour les particuliers comme pour les professionnels.</p>
+            </div>
+          </article>
+          <aside class="who" aria-label="Pour qui">
+            <h3>Pour qui</h3>
+            <p>Petites et grandes installations.</p>
+            <ul>
+              <li>Particuliers<small>maisons et résidences</small></li>
+              <li>Professionnels<small>bâtiments professionnels et industriels</small></li>
+              <li>Fermes solaires<small>grandes surfaces de panneaux</small></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="chantiers" aria-labelledby="chantiers-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="chantiers-t">Sur nos chantiers</h2>
+        <p>Quelques interventions publiées sur notre page Facebook.</p>
+      </div>
+      <div class="grid">
+        <figure class="g1"><img src="img/panneaux-lagon.jpg" alt="Rangées de panneaux solaires sur un toit en tôle, avec le lagon et les montagnes en arrière-plan" loading="lazy"></figure>
+        <figure class="g2"><img src="img/brosse-chantier.jpg" alt="Perche et brosse de nettoyage sur une rangée de panneaux photovoltaïques" loading="lazy"><figcaption>Nettoyage à la perche</figcaption></figure>
+        <figure class="g3"><img src="img/panneaux-ciel.jpg" alt="Panneaux photovoltaïques propres qui reflètent le ciel" loading="lazy"></figure>
+        <figure class="g5"><img src="img/toiture-tole.jpg" alt="Grande toiture en tôle verte couverte de panneaux solaires" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone" id="zone" aria-labelledby="zone-t">
+    <div class="wrap">
+      <div>
+        <h2 id="zone-t">Nous intervenons sur toute la Grande Terre</h2>
+        <p>Basés à Ducos, nous nous déplaçons dans le Grand Nouméa et en Brousse. Pour une intervention loin de Nouméa, appelez-nous pour en parler.</p>
+      </div>
+      <div class="towns" aria-label="Communes desservies">
+        <span class="base">Nouméa</span><span>Dumbéa</span><span>Yaté</span><span>Bourail</span><span>Koné</span><span>Koumac</span><span>Poindimié</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="devis" aria-labelledby="devis-t">
+    <div class="wrap">
+      <div>
+        <h2 id="devis-t">Demandez votre devis gratuit</h2>
+        <p class="lead">Le plus simple est de nous appeler. Vous pouvez aussi nous écrire ou remplir le formulaire.</p>
+        <ol class="steps">
+          <li>Vous nous décrivez votre installation (nombre de panneaux, type de toit, commune).</li>
+          <li>Nous vous envoyons un devis gratuit.</li>
+          <li>Nous fixons ensemble la date de l'intervention.</li>
+        </ol>
+        <div class="direct">
+          <a class="big tel" href="tel:+687819081">81&nbsp;90&nbsp;81</a>
+          <a class="mail" href="mailto:service.ncps@gmail.com">service.ncps@gmail.com</a>
+        </div>
+      </div>
+      <form id="f" novalidate>
+        <h3>Votre demande</h3>
+        <label>Nom<input name="nom" autocomplete="name"></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>Commune<input name="commune" autocomplete="address-level2"></label>
+        <label>Installation
+          <select name="type"><option>Panneaux photovoltaïques</option><option>Chauffe-eau solaire</option><option>Les deux</option></select>
+        </label>
+        <label class="full">Nombre de panneaux (environ)<input name="nb" inputmode="numeric"></label>
+        <label class="full">Message<textarea name="msg" placeholder="Type de toit, accès, disponibilités..."></textarea></label>
+        <button class="btn btn-sun" type="submit">Envoyer ma demande</button>
+        <p class="sent" id="sent" role="status">Ceci est une maquette : sur le site final, votre demande arrivera directement dans la boîte mail de NCPS.</p>
+        <p class="formnote">Vos coordonnées servent uniquement à vous répondre.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong style="color:#fff">NCPS</strong> · Nettoyage Calédonien de Panneaux Solaires · Ducos, Nouméa</span>
+    <span><a class="tel" href="tel:+687819081">81&nbsp;90&nbsp;81</a> · <a href="mailto:service.ncps@gmail.com">service.ncps@gmail.com</a> · <a href="https://www.facebook.com/ncpsOLD/">Facebook</a></span>
+    <span>Site réalisé par <a href="https://kazao.nc">Kazao</a></span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-navy tel" href="tel:+687819081">Appeler</a>
+  <a class="btn btn-sun" href="#devis">Devis gratuit</a>
+</div>
+
+<script>
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('sent').style.display = 'block';
+  });
+</script>
+</body>
+</html>
