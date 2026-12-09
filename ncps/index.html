@@ -108,9 +108,14 @@
   .zone .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
   .zone h2{font-size:clamp(32px,3.6vw,46px);color:var(--navy)}
   .zone p{color:var(--muted)}
-  .towns{display:flex;flex-wrap:wrap;gap:10px}
-  .towns span{border:2px solid var(--navy);border-radius:999px;padding:10px 18px;font-weight:700;color:var(--navy);font-size:18px}
-  .towns span.base{background:var(--navy);color:#fff}
+  /* Plain information, not buttons: no borders, no selected state, default cursor */
+  .zones{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;cursor:default}
+  .zones h3{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sun-2);margin-bottom:8px}
+  .zones ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+  .zones li{padding:12px 0;border-bottom:1px solid var(--line);font-size:20px;font-weight:700;color:var(--navy)}
+  .zones li small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+  .zones .two{columns:2;column-gap:28px}
+  .zones .two li{break-inside:avoid}
 
   /* Contact */
   .contact{background:var(--navy);color:#fff;padding:88px 0}
@@ -157,6 +162,7 @@
     .brand small{display:none}
     .bar .btn{display:none}
     .reasons ol{grid-template-columns:1fr}
+    .zones{grid-template-columns:1fr;gap:24px}
     form{grid-template-columns:1fr;padding:22px}
     .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
     .mbar .btn{width:100%}
@@ -280,8 +286,20 @@
         <h2 id="zone-t">Nous intervenons sur toute la Grande Terre</h2>
         <p>Basés à Ducos, nous nous déplaçons dans le Grand Nouméa et en Brousse. Pour une intervention loin de Nouméa, appelez-nous pour en parler.</p>
       </div>
-      <div class="towns" aria-label="Communes desservies">
-        <span class="base">Nouméa</span><span>Dumbéa</span><span>Yaté</span><span>Bourail</span><span>Koné</span><span>Koumac</span><span>Poindimié</span>
+      <div class="zones">
+        <div>
+          <h3>Grand Nouméa</h3>
+          <ul>
+            <li>Nouméa<small>notre base, à Ducos</small></li>
+            <li>Dumbéa</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Brousse</h3>
+          <ul class="two">
+            <li>Yaté</li><li>Bourail</li><li>Koné</li><li>Koumac</li><li>Poindimié</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
