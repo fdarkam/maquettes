@@ -4,293 +4,321 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>FugaUvea Locations, location de voitures, vélos et chambres à Wallis (maquette)</title>
+<title>FugaUvea Locations, location de voitures à Wallis (maquette)</title>
 <meta name="description" content="Maquette de page d'accueil préparée par Kazao pour FugaUvea Locations, à Tepa (Wallis).">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Lilita+One&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#1b2559; --navy-2:#253173; --ink:#17203d; --muted:#58627c;
-    --teal:#1f7487; --teal-2:#175c6c; --palm:#7cc4b8; --mist:#eaf5f3;
-    --sand:#f7f2e8; --line:#e3dccd; --field:#7f889e; --white:#fff;
-    --r:10px;
+    --brand:#3a8fa8; --brand-d:#1c647a;
+    --ink:#141414; --text:#2b2f33; --muted:#5b6268; --line:#d5d9dc; --field:#7c858c; --bg:#f2f3f4;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white)}
-  h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:88%;line-height:1.08;letter-spacing:-.01em;margin:0}
-  a{color:inherit}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{margin:0;font-family:"Open Sans",Arial,sans-serif;font-size:16px;line-height:1.55;color:var(--text);background:var(--bg)}
   img{display:block;max-width:100%}
-  h1,h2,h3{text-wrap:balance}
-  p,li,blockquote{text-wrap:pretty}
-  ::selection{background:var(--palm);color:var(--ink)}
-  input,textarea{caret-color:var(--teal)}
-  a{text-underline-offset:3px}
-  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-
-  .notice{background:#fbf3e4;color:#6b4a12;font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid #efdcb8}
-  .notice a{font-weight:700}
-
-  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;gap:24px;height:76px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
-  .brand img{width:52px;height:auto}
-  .brand b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:26px;color:var(--navy);letter-spacing:.02em;line-height:1}
-  .brand small{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:3px}
-  nav{display:flex;gap:24px;font-weight:600;font-size:16px}
-  nav a{text-decoration:none;color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:inherit;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-  .btn-teal{background:var(--teal);color:#fff}
-  .btn-palm{background:var(--palm);color:var(--navy)}
-  .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
-  .btn-navy{background:var(--navy);color:#fff}
-  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-  .hero :focus-visible,.ateliers :focus-visible,.site-foot :focus-visible{outline-color:var(--palm)}
-  @media (hover:hover){
-    nav a:hover{color:var(--teal)}
-    .btn-teal:hover{background:var(--teal-2)}
-    .btn-palm:hover{background:#9ad3c9}
-    .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-  }
+  a{color:inherit;text-underline-offset:3px}
+  h1,h2,h3{margin:0;color:var(--ink);line-height:1.15;text-wrap:balance}
+  p,li{text-wrap:pretty}
+  ::selection{background:var(--brand-d);color:#fff}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .util :focus-visible,.hero-text :focus-visible,.foot :focus-visible{outline-color:#fff}
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
   .tel{white-space:nowrap}
 
-  /* Hero */
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--navy);color:#fff;container-type:inline-size}
-  .hero-text{padding:clamp(48px,7vw,92px) clamp(20px,5vw,64px) clamp(44px,6vw,76px) max(20px,calc((100vw - 1180px)/2))}
-  @supports (width:1cqi){.hero-text{padding-left:max(20px,calc((100cqi - 1180px)/2))}}
-  .hero h1{font-size:clamp(36px,4.3vw,58px);font-weight:900;margin:0 0 22px}
-  .hero h1 em{font-style:normal;color:var(--palm)}
-  .hero p.lede{font-size:clamp(18px,1.6vw,21px);color:#d5dcf0;max-width:32em;margin:0 0 32px}
-  .cta{display:flex;flex-wrap:wrap;gap:14px}
-  .facts{margin:34px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.16);display:flex;gap:30px;flex-wrap:wrap;font-size:16px;color:#c2cbe6;list-style:none;cursor:default}
-  .facts strong{display:block;color:#fff;font-family:"Archivo",sans-serif;font-stretch:88%;font-size:21px}
-  .hero-photo{position:relative;min-height:460px;margin:0}
-  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 60%}
-  .hero-photo figcaption,.cap{position:absolute;left:14px;bottom:14px;background:rgba(27,37,89,.84);color:#fff;font-size:14px;padding:5px 12px;border-radius:6px}
+  .notice{background:#fbf3e4;color:#6b4a12;font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #efdcb8}
+  .notice a{font-weight:700}
 
-  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
-  .head h2{font-size:clamp(32px,3.6vw,48px);color:var(--navy)}
-  .head p{max-width:30em;color:var(--muted);margin:0}
+  .util{background:var(--ink);color:#fff;font-size:13px}
+  .util .wrap{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+  .util a{font-weight:700}
 
-  /* Cars: a price list, then the photos */
-  .cars{padding:88px 0}
-  .cars-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
-  .prices{cursor:default}
-  .prices h3{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
-  .prices table{width:100%;border-collapse:collapse;margin-bottom:28px;border-top:2px solid var(--navy)}
-  .prices td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-  .prices td:first-child{font-weight:700;font-size:20px;color:var(--navy)}
-  .prices .box{display:block;font-weight:400;font-size:16px;color:var(--muted)}
-  .prices td.p{font-variant-numeric:tabular-nums;text-align:right;font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:800;font-size:21px;color:var(--navy);white-space:nowrap}
-  .prices td.p span{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:15px;color:var(--muted)}
-  .extra{background:var(--sand);border-radius:var(--r);padding:18px 22px;color:#4a4536;font-size:17px}
-  .extra b{color:var(--navy)}
-  .car-photos{display:grid;gap:16px}
-  .car-photos figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2}
-  .car-photos img{width:100%;height:100%;object-fit:cover}
-  .car-photos figure,.row figure{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:28px;height:84px}
+  .brand{margin-right:auto;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.01em}
+  .brand img{height:66px;width:auto}
+  nav{display:flex;gap:26px}
+  nav a{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:3px solid transparent}
 
-  /* Bikes and kayak */
-  .bikes{background:var(--mist);padding:64px 0}
-  .bikes .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-  .bikes h2{font-size:clamp(30px,3.2vw,42px);color:var(--navy)}
-  .opt{border-top:2px solid var(--navy);padding-top:16px;cursor:default}
-  .opt h3{font-size:26px;color:var(--navy);margin-bottom:8px}
-  .opt .big{font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:900;font-size:30px;color:var(--teal);margin:0 0 6px}
-  .opt p{margin:0 0 8px;color:#3c4a5c}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:4px;border:2px solid var(--ink);font-family:inherit;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+  .btn.solid{background:var(--ink);color:#fff}
+  .btn.line{background:#fff;color:var(--ink)}
+  @media (hover:hover){
+    nav a:hover{border-bottom-color:var(--brand)}
+    .btn.solid:hover{background:var(--brand-d);border-color:var(--brand-d)}
+    .btn.line:hover{background:var(--ink);color:#fff}
+  }
+
+  /* Hero: brand colour, the booking request on the right */
+  .hero{background:var(--brand-d)}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center;padding:44px 0 52px}
+  .hero-text{color:#fff}
+  .hero h1{color:#fff;font-size:clamp(34px,4.4vw,54px);font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+  .hero .sub{font-size:19px;margin:0 0 22px;max-width:30em}
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:16px}
+  .checks li{position:relative;padding-left:28px}
+  .checks li::before{content:"";position:absolute;left:3px;top:.3em;width:7px;height:13px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+
+  form{background:#fff;border-radius:6px;padding:24px 24px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+  form h2{grid-column:1/-1;font-size:21px;font-weight:800}
+  label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
+  label.full{grid-column:1/-1}
+  input,select{width:100%;min-width:0;font:inherit;font-weight:400;font-size:16px;text-transform:none;letter-spacing:0;min-height:46px;padding:9px 12px;border:1px solid var(--field);border-radius:4px;background:#fff;color:var(--ink);caret-color:var(--brand-d)}
+  .send{grid-column:1/-1}
+  .send .btn{width:100%}
+  .sent{margin:0;font-size:14px}
+  .sent:not(:empty){margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+  .or{grid-column:1/-1;margin:0;font-size:14px;text-align:center;color:var(--muted)}
+  .or a{color:var(--ink);font-weight:700}
+
+  section{padding:56px 0}
+  .head{margin-bottom:26px}
+  .head h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+  .head p{margin:8px 0 0;max-width:46em;color:var(--muted)}
+
+  /* Vehicles */
+  .cars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .car{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+  .cat{margin:0;background:#e3e6e8;color:#3c4247;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:11px 16px}
+  .car figure{margin:0;aspect-ratio:3/2;background:#eceeef;display:grid;place-items:center}
+  .car img{width:100%;height:100%;object-fit:cover}
+  .nophoto{font-size:13px;color:var(--muted);text-align:center;padding:0 16px}
+  .nophoto img{width:76px;height:auto;margin:0 auto 8px;opacity:.5}
+  .car-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .car h3{font-size:19px;font-weight:700}
+  .note{margin:0;font-size:13px;color:var(--muted)}
+  .price{margin:8px 0 12px;font-size:15px;color:var(--muted)}
+  .price b{font-size:26px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .car .btn{margin-top:auto}
+  .deliv{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 18px}
+  .deliv b{color:var(--ink)}
+
+  /* Bikes and kayaks */
+  .alt{background:#fff;border-block:1px solid var(--line)}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .tile{border:1px solid var(--line);border-radius:4px;padding:22px 22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .tile h3{font-size:20px;font-weight:700}
+  .tile p{margin:0}
+  .tile .btn{margin-top:auto}
 
   /* Rooms */
-  .rooms{padding:88px 0}
-  .rooms-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-  .info{list-style:none;margin:0 0 28px;padding:0;border-top:2px solid var(--navy);cursor:default}
-  .info li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
-  .info li b{color:var(--navy)}
-  .info li span{color:var(--muted);text-align:right}
-  .amen{columns:2;column-gap:28px;list-style:none;margin:0;padding:0;cursor:default}
-  .amen li{break-inside:avoid;padding:7px 0 7px 22px;position:relative;color:#3c4660}
-  .amen li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--palm)}
-  .rows{display:grid;gap:14px}
-  .row{display:flex;gap:14px}
-  .row figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:var(--line);flex:var(--ar) 1 0;aspect-ratio:var(--ar)}
-  .row img{width:100%;height:100%;object-fit:cover}
-  blockquote{margin:22px 0 0;padding:22px 24px;background:var(--sand);border-radius:var(--r);font-size:18px;color:#3a3a32}
-  blockquote p{margin:0 0 10px;font-style:italic}
-  blockquote footer{font-size:15px;color:var(--muted)}
+  .rooms-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:start}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .photos img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;border-radius:4px}
+  .photos img:first-child{grid-column:1/-1}
+  .facts{margin:0 0 20px;border-top:2px solid var(--ink)}
+  .facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .facts dt{font-weight:700;color:var(--ink)}
+  .facts dd{margin:0;text-align:right}
+  .serv{margin:0 0 22px;padding:0 0 0 18px;columns:2;column-gap:28px}
+  .serv li{break-inside:avoid;padding:3px 0}
+  blockquote{margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+  blockquote p{margin:0 0 8px;font-style:italic}
+  blockquote footer{font-size:14px;color:var(--muted)}
 
   /* Workshops */
-  .ateliers{background:var(--navy);color:#fff;padding:88px 0}
-  .ateliers .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-  .ateliers h2{font-size:clamp(32px,3.6vw,46px)}
-  .ateliers .lead{color:#c2cbe6;margin:16px 0 26px}
-  .ws{list-style:none;margin:0;padding:0;cursor:default}
-  .ws li{padding:18px 0;border-top:1px solid rgba(255,255,255,.16)}
-  .ws h3{font-size:23px;margin-bottom:6px}
-  .ws h3 i{font-style:normal;font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:16px;color:var(--palm);margin-left:6px}
-  .ws p{margin:0;color:#d5dcf0;font-size:17px}
-  .ateliers figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
+  .ws-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:start}
+  .ws-grid>img{width:100%;border-radius:4px;aspect-ratio:1.1;object-fit:cover}
+  .ws{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .ws li{padding:16px 0;border-bottom:1px solid var(--line)}
+  .ws h3{font-size:19px;font-weight:700;margin-bottom:4px}
+  .ws h3 i{font-style:normal;font-weight:400;font-size:15px;color:var(--muted);margin-left:6px}
+  .ws p{margin:0}
 
-  /* Booking */
-  .book{padding:88px 0;background:var(--sand)}
-  .book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
-  .book h2{font-size:clamp(34px,3.8vw,50px);color:var(--navy)}
-  .book .lead{color:var(--muted);margin:16px 0 26px}
-  .direct a{display:block;margin-bottom:8px}
-  .direct .big{font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:900;font-size:38px;color:var(--teal);text-decoration-thickness:2px;text-underline-offset:7px}
-  .direct .big small{display:inline-block;font-family:"Source Sans 3",sans-serif;font-size:16px;font-weight:700;color:var(--muted);margin-left:8px}
-  .direct .mail{font-size:19px;font-weight:600;color:var(--navy);text-underline-offset:4px}
-  .coord{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--navy);cursor:default}
-  .coord li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
-  .coord li b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
-  form{background:#fff;color:var(--ink);border-radius:var(--r);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;border:1px solid var(--line)}
-  form h3{grid-column:1/-1;font-size:24px;color:var(--navy)}
-  label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
-  label.full{grid-column:1/-1}
-  input,select,textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--field);border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
-  textarea{min-height:110px;resize:vertical}
-  .hint{font-weight:400;font-size:15px;color:var(--muted)}
-  .send{grid-column:1/-1}
-  .formnote{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0}
-  .sent{margin:0;font-size:15px}
-  .sent:not(:empty){margin-top:14px;background:var(--mist);border-radius:8px;padding:12px 14px}
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px}
+  .panel h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:10px}
+  .panel p{margin:0 0 6px}
+  .panel .big{font-size:30px;font-weight:800;color:var(--ink);line-height:1.2}
+  .panel .btn{margin-top:12px}
 
-  .site-foot{background:#121a40;color:#a9b2d0;font-size:15px;padding:28px 0}
-  .site-foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-  .site-foot a{color:#e1e6f5}
+  .foot{background:var(--ink);color:#cfd3d6;font-size:14px;padding:30px 0}
+  .foot .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+  .foot b,.foot a{color:#fff}
 
   .mbar{display:none}
 
-  @media (max-width:980px){
+  @media (max-width:1080px){
     nav{display:none}
-    .hero{grid-template-columns:1fr}
-    .hero-text{padding:44px 20px 40px}
-    .hero-photo{min-height:300px}
-    .cars-grid,.rooms-grid,.ateliers .wrap,.book .wrap{grid-template-columns:1fr;gap:32px}
-    .bikes .wrap{grid-template-columns:1fr;gap:26px}
-    .car-photos{grid-template-columns:1fr 1fr}
-    .head{flex-direction:column;align-items:start}
+    .cars{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-  @media (max-width:640px){
-    html{scroll-padding-top:76px;scroll-padding-bottom:80px}
-    body{font-size:17px;padding-bottom:68px}
+  @media (max-width:880px){
+    .hero-in,.rooms-grid,.ws-grid{grid-template-columns:1fr;gap:30px}
+    .contact-grid{grid-template-columns:1fr}
+    .hero-in{padding:32px 0 36px}
+  }
+  @media (max-width:600px){
+    html{scroll-padding-top:74px;scroll-padding-bottom:78px}
+    body{padding-bottom:68px}
+    .util .wrap{justify-content:center}
+    .util .where{display:none}
     .bar{height:64px}
-    .brand img{width:44px}
-    .brand b{font-size:22px}
+    .brand img{height:48px}
+    .brand{font-size:17px;gap:9px}
     .bar .btn{display:none}
-    .car-photos{grid-template-columns:1fr}
-    .row{flex-direction:column}
-    .row figure{flex:none;width:100%}
-    .amen{columns:1}
-    form{grid-template-columns:1fr;padding:22px}
+    section{padding:40px 0}
+    .cars,.two{grid-template-columns:1fr}
+    form{grid-template-columns:1fr;padding:20px 18px 18px}
+    .serv{columns:1}
     .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
-    .mbar .btn{width:100%}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 
 <div class="notice">Maquette préparée par <a href="https://kazao.nc">Kazao</a> pour FugaUvea Locations. Aperçu non publié, les textes et les photos sont à valider ensemble.</div>
 
+<div class="util"><div class="wrap">
+  <span class="where">Tepa, Wallis · depuis 2013</span>
+  <span>Du lundi au vendredi, 8&nbsp;h à 11&nbsp;h&nbsp;30 et 13&nbsp;h à 16&nbsp;h&nbsp;30 · <a class="tel" href="tel:+681827070">82&nbsp;70&nbsp;70</a></span>
+</div></div>
+
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top">
-      <img src="img/logo.png" alt="">
-      <span><b>FugaUvea Locations</b><small>Depuis 2013 sur Wallis</small></span>
-    </a>
+    <a class="brand" href="#top"><img src="img/logo-t.png" alt="" width="360" height="356"><span>FugaUvea Locations</span></a>
     <nav aria-label="Menu principal">
       <a href="#voitures">Voitures</a>
-      <a href="#velos">Vélos et kayak</a>
+      <a href="#velos">Vélos et kayaks</a>
       <a href="#chambres">Chambres</a>
       <a href="#ateliers">Ateliers</a>
-      <a href="#reserver">Contact</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-teal" href="#reserver">Réserver</a>
+    <a class="btn solid" href="#reserver">Réserver</a>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Bien plus qu’une location&nbsp;: la liberté de découvrir <em>Wallis</em> en toute sérénité</h1>
-      <p class="lede"><span lang="wls">Ha'u ke ta olo</span>&nbsp;! À Tepa, nous louons des voitures, des vélos et des kayaks, nous accueillons chez nous et nous partageons l’artisanat d’Uvea. Tout pour un merveilleux séjour.</p>
-      <div class="cta">
-        <a class="btn btn-palm" href="#reserver">Réserver un véhicule</a>
-        <a class="btn btn-line tel" href="https://wa.me/681827070">WhatsApp 82&nbsp;70&nbsp;70</a>
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1>Location de voitures à Wallis</h1>
+        <p class="sub">Bien plus qu’une location&nbsp;: la liberté de découvrir Wallis en toute sérénité.</p>
+        <ul class="checks">
+          <li>Citadines et 4x4, en boîte manuelle ou automatique</li>
+          <li>Livraison et récupération partout sur Wallis, 1&nbsp;000&nbsp;F chacune</li>
+          <li>Tarif dégressif selon la durée de la location</li>
+          <li>Aussi&nbsp;: vélos, kayaks, chambres chez l’habitant et ateliers d’artisanat</li>
+        </ul>
       </div>
-      <ul class="facts">
-        <li><strong>Livraison sur Wallis</strong>et récupération, 1&nbsp;000&nbsp;F chacune</li>
-        <li><strong>Tarif dégressif</strong>selon la durée de location</li>
-      </ul>
+      <form id="reserver" novalidate>
+        <h2>Demande de réservation</h2>
+        <label class="full">Je souhaite réserver
+          <select name="quoi" id="quoi">
+            <option>Sandero ou Logan, manuelle</option>
+            <option>Chery Tiggo, automatique</option>
+            <option>Suzuki Jimny 4x4</option>
+            <option>Foton ou Hilux 4x4</option>
+            <option>Un vélo</option>
+            <option>Un kayak</option>
+            <option>Une chambre</option>
+          </select>
+        </label>
+        <label>Date de départ<input name="debut" type="date"></label>
+        <label>Date de retour<input name="fin" type="date"></label>
+        <label class="full">Lieu de livraison sur Wallis<input name="lieu"></label>
+        <label>Nom<input name="nom" autocomplete="name"></label>
+        <label>Téléphone ou WhatsApp<input name="tel" type="tel" autocomplete="tel"></label>
+        <div class="send"><button class="btn solid" type="submit">Envoyer ma demande</button><p class="sent" id="sent" role="status"></p></div>
+        <p class="or">Ou par WhatsApp au <a class="tel" href="https://wa.me/681827070">82&nbsp;70&nbsp;70</a></p>
+      </form>
     </div>
-    <figure class="hero-photo">
-      <img src="img/jimny.jpg" alt="Suzuki Jimny 4x4 garé sur la pelouse, devant la végétation" fetchpriority="high">
-      <figcaption>Suzuki Jimny 4x4</figcaption>
-    </figure>
-  </section>
+  </div>
 
-  <section class="cars" id="voitures" aria-labelledby="voitures-t">
+  <section id="voitures" aria-labelledby="voitures-t">
     <div class="wrap">
       <div class="head">
         <h2 id="voitures-t">Nos voitures</h2>
-        <p>Citadines et 4x4, en boîte manuelle ou automatique, pour les particuliers. Tarifs à la journée au 9 novembre 2026.</p>
+        <p>Location pour les particuliers. Tarifs à la journée au 9 novembre 2026.</p>
       </div>
-      <div class="cars-grid">
-        <div class="prices">
-          <h3>Citadines 4x2</h3>
-          <table>
-            <tr><td>Sandero <span class="box">Manuelle</span></td><td class="p">8&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Logan <span class="box">Manuelle</span></td><td class="p">8&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Chery Tiggo <span class="box">Automatique</span></td><td class="p">10&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-          </table>
-          <h3>4x4</h3>
-          <table>
-            <tr><td>Foton <span class="box">Manuelle</span></td><td class="p">12&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Hilux <span class="box">Manuelle</span></td><td class="p">12&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Suzuki Jimny <span class="box">Manuelle</span></td><td class="p">10&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-          </table>
-          <p class="extra"><b>Livraison&nbsp;: 1&nbsp;000&nbsp;F · Récupération&nbsp;: 1&nbsp;000&nbsp;F.</b> Le tarif baisse avec la durée de la location&nbsp;: demandez-nous le prix pour votre séjour.</p>
-        </div>
-        <div class="car-photos">
-          <figure><img src="img/logan.jpg" alt="Berline Logan grise garée sur la pelouse" loading="lazy"><figcaption class="cap">Logan</figcaption></figure>
-          <figure><img src="img/tiggo.jpg" alt="SUV Chery Tiggo blanc garé sous un abri" loading="lazy"><figcaption class="cap">Chery Tiggo, boîte automatique</figcaption></figure>
-        </div>
-      </div>
+      <ul class="cars">
+        <li class="car">
+          <p class="cat">Citadine 4x2 · Manuelle</p>
+          <figure><img src="img/logan.jpg" alt="Berline Logan grise garée sur la pelouse" loading="lazy"></figure>
+          <div class="car-body">
+            <h3>Sandero ou Logan</h3>
+            <p class="note">Sur la photo&nbsp;: la Logan</p>
+            <p class="price"><b>8&nbsp;000&nbsp;F</b> / jour</p>
+            <a class="btn line" href="#reserver" data-v="0">Réserver</a>
+          </div>
+        </li>
+        <li class="car">
+          <p class="cat">Citadine 4x2 · Automatique</p>
+          <figure><img src="img/tiggo.jpg" alt="Chery Tiggo blanc garé sous un abri" loading="lazy"></figure>
+          <div class="car-body">
+            <h3>Chery Tiggo</h3>
+            <p class="note">Boîte automatique</p>
+            <p class="price"><b>10&nbsp;000&nbsp;F</b> / jour</p>
+            <a class="btn line" href="#reserver" data-v="1">Réserver</a>
+          </div>
+        </li>
+        <li class="car">
+          <p class="cat">4x4 · Manuelle</p>
+          <figure><img src="img/jimny.jpg" alt="Suzuki Jimny gris garé sur la pelouse" loading="lazy"></figure>
+          <div class="car-body">
+            <h3>Suzuki Jimny</h3>
+            <p class="note">Boîte manuelle</p>
+            <p class="price"><b>10&nbsp;000&nbsp;F</b> / jour</p>
+            <a class="btn line" href="#reserver" data-v="2">Réserver</a>
+          </div>
+        </li>
+        <li class="car">
+          <p class="cat">4x4 · Manuelle</p>
+          <figure><div class="nophoto"><img src="img/logo-t.png" alt="">Photo à venir</div></figure>
+          <div class="car-body">
+            <h3>Foton ou Hilux</h3>
+            <p class="note">Boîte manuelle</p>
+            <p class="price"><b>12&nbsp;000&nbsp;F</b> / jour</p>
+            <a class="btn line" href="#reserver" data-v="3">Réserver</a>
+          </div>
+        </li>
+      </ul>
+      <p class="deliv"><b>Livraison&nbsp;: 1&nbsp;000&nbsp;F · Récupération&nbsp;: 1&nbsp;000&nbsp;F.</b> Le tarif baisse avec la durée de la location&nbsp;: demandez-nous le prix pour votre séjour.</p>
     </div>
   </section>
 
-  <section class="bikes" id="velos" aria-labelledby="velos-t">
+  <section class="alt" id="velos" aria-labelledby="velos-t">
     <div class="wrap">
-      <h2 id="velos-t">Vélos et kayak</h2>
-      <div class="opt">
-        <h3>Location de vélos</h3>
-        <p class="big">800&nbsp;F par jour</p>
-        <p>Livraison et récupération&nbsp;: 1&nbsp;000&nbsp;F chacune, quel que soit le lieu sur Wallis.</p>
-        <p>Nous vous proposons aussi des itinéraires.</p>
-      </div>
-      <div class="opt">
-        <h3>Kayak</h3>
-        <p>Nous louons aussi des kayaks. Demandez-nous les disponibilités par WhatsApp ou par e-mail.</p>
+      <div class="head"><h2 id="velos-t">Vélos et kayaks</h2></div>
+      <div class="two">
+        <div class="tile">
+          <h3>Location de vélos</h3>
+          <p class="price"><b>800&nbsp;F</b> / jour</p>
+          <p>Livraison et récupération&nbsp;: 1&nbsp;000&nbsp;F chacune, quel que soit le lieu sur Wallis. Nous vous proposons aussi des itinéraires.</p>
+          <a class="btn line" href="#reserver" data-v="4">Réserver un vélo</a>
+        </div>
+        <div class="tile">
+          <h3>Location de kayaks</h3>
+          <p>Nous louons aussi des kayaks. Demandez-nous les disponibilités par WhatsApp ou par e-mail.</p>
+          <a class="btn line" href="#reserver" data-v="5">Demander un kayak</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="rooms" id="chambres" aria-labelledby="chambres-t">
+  <section id="chambres" aria-labelledby="chambres-t">
     <div class="wrap">
       <div class="head">
-        <h2 id="chambres-t">Nos chambres chez l’habitant</h2>
+        <h2 id="chambres-t">Chambres chez l’habitant</h2>
         <p>Dans une ambiance chaleureuse et conviviale, un cadre confortable pour vous détendre, que vous soyez en vacances, en déplacement professionnel ou simplement de passage sur l’île.</p>
       </div>
       <div class="rooms-grid">
+        <div class="photos">
+          <img src="img/chambre.jpg" alt="Chambre avec deux lits aux tissus colorés et une natte au sol" loading="lazy">
+          <img src="img/salon.jpg" alt="Coin salon avec banquette aux coussins imprimés" loading="lazy">
+          <img src="img/chambre-lit.jpg" alt="Lit fait avec un drap imprimé et une serviette roulée" loading="lazy">
+        </div>
         <div>
-          <ul class="info">
-            <li><b>Chambres</b><span>2 chambres standard</span></li>
-            <li><b>Tarif</b><span>5&nbsp;000&nbsp;F la nuit</span></li>
-            <li><b>Arrivée</b><span>à partir de 12&nbsp;h</span></li>
-            <li><b>Départ</b><span>avant 11&nbsp;h</span></li>
-          </ul>
-          <ul class="amen" aria-label="Services">
+          <dl class="facts">
+            <div><dt>Chambres</dt><dd>2 chambres standard</dd></div>
+            <div><dt>Tarif</dt><dd>5&nbsp;000&nbsp;F la nuit</dd></div>
+            <div><dt>Arrivée</dt><dd>à partir de 12&nbsp;h</dd></div>
+            <div><dt>Départ</dt><dd>avant 11&nbsp;h</dd></div>
+          </dl>
+          <ul class="serv" aria-label="Services">
             <li>Wifi gratuit</li>
             <li>Mini-réfrigérateur</li>
             <li>Parking</li>
@@ -303,87 +331,74 @@
             <p lang="en">«&#8239;Great Airbnb! Has a nice outdoor kitchen, fast wifi, super clean and large bedroom and bathroom. Nice garden, well-organized, and the host is super nice!&#8239;»</p>
             <footer>Lukas, Browning (Montana) · avis laissé sur Airbnb</footer>
           </blockquote>
-        </div>
-        <div class="rows">
-          <div class="row">
-            <figure style="--ar:1.496"><img src="img/chambre.jpg" alt="Chambre avec deux lits aux tissus colorés et une natte au sol" loading="lazy"></figure>
-          </div>
-          <div class="row">
-            <figure style="--ar:1.496"><img src="img/salon.jpg" alt="Coin salon avec banquette aux coussins imprimés et décoration en fleurs" loading="lazy"></figure>
-            <figure style="--ar:1.496"><img src="img/chambre-lit.jpg" alt="Lit fait avec un drap imprimé et une serviette roulée" loading="lazy"></figure>
-          </div>
+          <a class="btn line" href="#reserver" data-v="6">Réserver une chambre</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="ateliers" id="ateliers" aria-labelledby="ateliers-t">
+  <section class="alt" id="ateliers" aria-labelledby="ateliers-t">
     <div class="wrap">
-      <div>
-        <h2 id="ateliers-t">Découvrez l’artisanat d’Uvea</h2>
-        <p class="lead">Pendant votre séjour, apprenez à faire vous-même un souvenir unique à emporter.</p>
+      <div class="head">
+        <h2 id="ateliers-t">Ateliers d’artisanat d’Uvea</h2>
+        <p>Pendant votre séjour, apprenez à faire vous-même un souvenir unique à emporter.</p>
+      </div>
+      <div class="ws-grid">
+        <img src="img/kupesi.jpg" alt="Tissus imprimés de motifs traditionnels, dont une carte de Wallis" loading="lazy">
         <ul class="ws">
-          <li><h3>Teinture traditionnelle sur tissu <i><span lang="wls">kupesi</span> · <span lang="en">handmade print</span></i></h3><p>Découvrez le kupesi, une méthode de teinture sur tissu typique d’Uvea.</p></li>
+          <li><h3>Teinture traditionnelle sur tissu <i lang="wls">kupesi</i></h3><p>Découvrez le kupesi, une méthode de teinture sur tissu typique d’Uvea.</p></li>
           <li><h3>Colliers et couronnes <i lang="wls">tui kahoa, laga pale</i></h3><p>À Uvea, on porte la nature sur soi&nbsp;: apprenez à faire votre propre collier ou couronne de fleurs, ou de coquillages.</p></li>
           <li><h3>Artisanat végétal <i lang="wls">fai lau-ʻakau</i></h3><p>Nattes, fale traditionnels, accessoires de danse&nbsp;: le pandanus est essentiel dans la culture uvéenne. Découvrez sa préparation et confectionnez vos petits accessoires made in Uvea.</p></li>
         </ul>
       </div>
-      <figure><img src="img/kupesi.jpg" alt="Tissus imprimés de motifs traditionnels, dont une carte de Wallis" loading="lazy"><figcaption class="cap">Tissus imprimés</figcaption></figure>
     </div>
   </section>
 
-  <section class="book" id="reserver" aria-labelledby="reserver-t">
+  <section id="contact" aria-labelledby="contact-t">
     <div class="wrap">
-      <div>
-        <h2 id="reserver-t">Réservez votre séjour</h2>
-        <p class="lead">Le plus rapide est de nous écrire sur WhatsApp. Vous pouvez aussi nous appeler ou remplir le formulaire&nbsp;: nous vous répondons avec le prix pour vos dates.</p>
-        <div class="direct">
-          <a class="big tel" href="https://wa.me/681827070">82&nbsp;70&nbsp;70<small>WhatsApp</small></a>
-          <a class="mail" href="mailto:fugauvea.location@hotmail.com">fugauvea.location@hotmail.com</a>
+      <div class="head"><h2 id="contact-t">Nous contacter</h2></div>
+      <div class="contact-grid">
+        <div class="panel">
+          <h3>WhatsApp et téléphone</h3>
+          <p class="big"><a class="tel" href="https://wa.me/681827070">82&nbsp;70&nbsp;70</a></p>
+          <p>Aussi au <a class="tel" href="tel:+681826097">82&nbsp;60&nbsp;97</a> et au <a class="tel" href="tel:+681827100">82&nbsp;71&nbsp;00</a></p>
+          <a class="btn solid" href="https://wa.me/681827070">Écrire sur WhatsApp</a>
         </div>
-        <ul class="coord">
-          <li><b>Téléphone</b><a class="tel" href="tel:+681827070">82&nbsp;70&nbsp;70</a> · <a class="tel" href="tel:+681826097">82&nbsp;60&nbsp;97</a> · <a class="tel" href="tel:+681827100">82&nbsp;71&nbsp;00</a></li>
-          <li><b>Hébergement</b><a href="mailto:hebergement.fu@gmail.com">hebergement.fu@gmail.com</a></li>
-          <li><b>Adresse</b>Lieu-dit Kavahiliake, Toafa, Tepa (Mu'a), Wallis · BP 219, 98600 Uvea</li>
-          <li><b>Horaires</b>Du lundi au vendredi, de 8&nbsp;h à 11&nbsp;h&nbsp;30 et de 13&nbsp;h à 16&nbsp;h&nbsp;30</li>
-        </ul>
+        <div class="panel">
+          <h3>E-mail</h3>
+          <p>Location&nbsp;: <a href="mailto:fugauvea.location@hotmail.com">fugauvea.location@hotmail.com</a></p>
+          <p>Hébergement&nbsp;: <a href="mailto:hebergement.fu@gmail.com">hebergement.fu@gmail.com</a></p>
+        </div>
+        <div class="panel">
+          <h3>Adresse et horaires</h3>
+          <p>Lieu-dit Kavahiliake, Toafa, Tepa (Mu'a), Wallis<br>BP 219, 98600 Uvea</p>
+          <p>Du lundi au vendredi, de 8&nbsp;h à 11&nbsp;h&nbsp;30 et de 13&nbsp;h à 16&nbsp;h&nbsp;30</p>
+        </div>
       </div>
-      <form id="f" novalidate>
-        <h3>Votre demande</h3>
-        <label>Nom<input name="nom" autocomplete="name"></label>
-        <label>Téléphone ou WhatsApp<input name="tel" type="tel" autocomplete="tel"></label>
-        <label class="full">E-mail<input name="mail" type="email" autocomplete="email"></label>
-        <label class="full">Je souhaite réserver
-          <select name="type"><option>Une voiture</option><option>Un vélo</option><option>Un kayak</option><option>Une chambre</option><option>Un atelier</option></select>
-        </label>
-        <label>Du<input name="debut" type="date"></label>
-        <label>Au<input name="fin" type="date"></label>
-        <label class="full">Message<span class="hint">Modèle souhaité, lieu de livraison, nombre de personnes</span><textarea name="msg"></textarea></label>
-        <div class="send"><button class="btn btn-teal" type="submit">Envoyer ma demande</button><p class="sent" id="sent" role="status"></p></div>
-        <p class="formnote">Vos coordonnées servent uniquement à vous répondre.</p>
-      </form>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
+<footer class="foot">
   <div class="wrap">
-    <span><strong style="color:#fff">FugaUvea Locations</strong> · Tepa, Wallis · depuis 2013</span>
-    <span><a href="https://wa.me/681827070">WhatsApp 82&nbsp;70&nbsp;70</a> · <a href="mailto:fugauvea.location@hotmail.com">fugauvea.location@hotmail.com</a> · <a href="https://www.facebook.com/profile.php?id=61575662854884">Facebook</a></span>
-    <span>Photos&nbsp;: FugaUvea Locations et Wallis and Futuna Pocket Guide</span>
+    <span><b>FugaUvea Locations</b> · Tepa, Wallis · depuis 2013 · <span lang="wls">Ha'u ke ta olo</span>&nbsp;!</span>
+    <span><a href="https://www.facebook.com/profile.php?id=61575662854884">Facebook</a> · Photos&nbsp;: FugaUvea Locations et Wallis and Futuna Pocket Guide</span>
     <span>Site réalisé par <a href="https://kazao.nc">Kazao</a></span>
   </div>
 </footer>
 
 <div class="mbar">
-  <a class="btn btn-navy" href="https://wa.me/681827070">WhatsApp</a>
-  <a class="btn btn-teal" href="#reserver">Réserver</a>
+  <a class="btn line" href="https://wa.me/681827070">WhatsApp</a>
+  <a class="btn solid" href="#reserver">Réserver</a>
 </div>
 
 <script>
-  document.getElementById('f').addEventListener('submit', function (e) {
+  document.getElementById('reserver').addEventListener('submit', function (e) {
     e.preventDefault();
     document.getElementById('sent').textContent = "Ceci est une maquette\u00a0: sur le site final, votre demande arrivera directement dans la boîte mail de FugaUvea Locations.";
+  });
+  document.querySelectorAll('a[data-v]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('quoi').selectedIndex = +a.dataset.v; });
   });
 </script>
 </body>

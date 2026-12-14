@@ -8,247 +8,286 @@
 <meta name="description" content="Maquette de page d'accueil préparée par Kazao pour le Snack NON STOP, à Leava (Futuna).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#24150f; --muted:#6b5849; --red:#b8321f; --red-2:#962614;
-    --yellow:#f3b33d; --cream:#fff7ea; --cream-2:#fbeed6; --line:#eedcc0; --field:#957f6b; --white:#fff;
-    --r:10px;
+    --red:#c8102e; --red-d:#a50d26;
+    --ink:#161616; --text:#2e2e2e; --muted:#5f5f5f; --line:#d9d9d9; --field:#767676; --bg:#f4f4f4;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white)}
-  h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:82%;line-height:1.05;letter-spacing:-.01em;margin:0}
-  a{color:inherit}
+  body{margin:0;font-family:Roboto,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:#fff}
   img{display:block;max-width:100%}
-  h1,h2,h3{text-wrap:balance}
-  p,li,blockquote{text-wrap:pretty}
-  ::selection{background:var(--yellow);color:var(--ink)}
-  input,textarea{caret-color:var(--red)}
-  a{text-underline-offset:3px}
-  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-
-  .notice{background:#fbf3e4;color:#6b4a12;font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid #efdcb8}
-  .notice a{font-weight:700}
-
-  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;gap:24px;height:76px}
-  .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;margin-inline-end:auto}
-  .brand b{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:36px;letter-spacing:.01em;color:var(--red);line-height:1}
-  .brand small{font-size:14px;color:var(--muted)}
-  nav{display:flex;gap:26px;font-weight:600;font-size:16px}
-  nav a{text-decoration:none}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:inherit;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-  .btn-red{background:var(--red);color:#fff}
-  .btn-yellow{background:var(--yellow);color:var(--ink)}
-  .btn-line{border-color:var(--ink);color:var(--ink)}
-  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-  .site-foot a:focus-visible{outline-color:var(--yellow)}
-  @media (hover:hover){
-    nav a:hover{color:var(--red)}
-    .btn-red:hover{background:var(--red-2)}
-    .btn-yellow:hover{background:#e6a226}
-    .btn-line:hover{background:var(--ink);color:#fff}
-  }
+  a{color:inherit;text-underline-offset:3px}
+  h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.15;text-wrap:balance}
+  p,li{text-wrap:pretty}
+  ::selection{background:var(--red);color:#fff}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .util :focus-visible,.hero-text :focus-visible,.foot :focus-visible{outline-color:#fff}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
   .tel{white-space:nowrap}
 
-  /* Hero: text on cream, the dining room on the right */
-  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--cream);container-type:inline-size}
-  .hero-text{padding:clamp(48px,7vw,96px) clamp(20px,5vw,64px) clamp(44px,6vw,80px) max(20px,calc((100vw - 1180px)/2))}
-  @supports (width:1cqi){.hero-text{padding-left:max(20px,calc((100cqi - 1180px)/2))}}
-  .hero h1{font-size:clamp(42px,5.4vw,74px);font-weight:900;margin:0 0 22px}
-  .hero h1 em{font-style:normal;color:var(--red)}
-  .hero p.lede{font-size:clamp(18px,1.6vw,21px);color:#4d3c30;max-width:31em;margin:0 0 32px}
-  .cta{display:flex;flex-wrap:wrap;gap:14px}
-  .facts{margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:flex;gap:30px;flex-wrap:wrap;font-size:16px;color:var(--muted);list-style:none;cursor:default}
-  .facts strong{display:block;color:var(--ink);font-family:"Archivo",sans-serif;font-stretch:82%;font-size:22px}
-  .hero-photo{position:relative;min-height:480px;margin:0}
-  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-  .cap{position:absolute;left:14px;bottom:14px;background:rgba(36,21,15,.8);color:#fff;font-size:14px;padding:5px 12px;border-radius:6px}
+  .notice{background:#fbf3e4;color:#6b4a12;font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #efdcb8}
+  .notice a{font-weight:700}
 
-  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
-  .head h2{font-size:clamp(34px,4vw,54px)}
-  .head p{max-width:31em;min-width:calc(50% - 22px);color:var(--muted);margin:0}
+  .util{background:var(--ink);color:#fff;font-size:14px}
+  .util .wrap{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+  .util a{font-weight:700}
+
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:28px;height:76px}
+  .brand{margin-right:auto;text-decoration:none;font-size:26px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+  .brand b{color:var(--red)}
+  nav{display:flex;gap:26px}
+  nav a{font-size:16px;font-weight:700;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:3px solid transparent}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;border:2px solid var(--red);font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+  .btn.solid{background:var(--red);color:#fff}
+  .btn.line{background:#fff;color:var(--red)}
+  .btn.white{background:#fff;border-color:#fff;color:var(--ink)}
+  .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+  @media (hover:hover){
+    nav a:hover{border-bottom-color:var(--red)}
+    .btn.solid:hover{background:var(--red-d);border-color:var(--red-d)}
+    .btn.line:hover{background:var(--red);color:#fff}
+    .btn.white:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+    .btn.ghost:hover{background:#fff;color:var(--ink)}
+  }
+
+  /* Hero: red block with the text, the dining room on the right */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--red)}
+  .hero-text{color:#fff;padding:60px 48px 64px 0;width:min(580px,100% - 20px);justify-self:end}
+  .hero h1{color:#fff;font-size:clamp(38px,4.6vw,58px);font-weight:900;letter-spacing:-.01em;margin-bottom:10px}
+  .hero .sub{font-size:22px;font-weight:700;margin:0 0 14px}
+  .hero .lede{margin:0 0 26px;max-width:31em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-photo{margin:0;position:relative;min-height:440px}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+
+  /* Practical information strip */
+  .strip{border-bottom:1px solid var(--line)}
+  .strip dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .strip dl div{padding:22px 24px;border-left:1px solid var(--line)}
+  .strip dl div:first-child{padding-left:0;border-left:0}
+  .strip dt{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--red);margin-bottom:4px}
+  .strip dd{margin:0;font-weight:500;color:var(--ink)}
+
+  section{padding:60px 0}
+  .grey{background:var(--bg);border-block:1px solid var(--line)}
+  .head{margin-bottom:28px}
+  .head h2{font-size:clamp(28px,3.2vw,38px);font-weight:900}
+  .head p{margin:8px 0 0;max-width:44em;color:var(--muted)}
 
   /* Menu */
-  .menu{padding:88px 0}
-  .menu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
-  .carte{cursor:default}
-  .carte h3,.lbl{font-size:15px;font-weight:800;font-stretch:100%;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
-  .carte ul{list-style:none;margin:0 0 30px;padding:0;border-top:2px solid var(--ink);columns:2;column-gap:28px}
-  .carte li{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:19px}
-  .rdv{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);cursor:default}
-  .rdv li{padding:16px 0;border-bottom:1px solid var(--line)}
-  .rdv b{display:block;font-family:"Archivo",sans-serif;font-stretch:82%;font-size:24px}
-  .rdv span{color:#4d3c30}
-  .rdv .p{font-variant-numeric:tabular-nums;font-weight:700;color:var(--red-2);white-space:nowrap}
-  .src{font-size:14px;color:var(--muted);margin:12px 0 0}
-  .dishes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .dishes figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1}
-  .dishes figure.wide{grid-column:1/-1;aspect-ratio:1000/572}
-  .dishes img{width:100%;height:100%;object-fit:cover}
-  .band{margin:44px 0 0;position:relative;border-radius:var(--r);overflow:hidden;width:100%;height:clamp(220px,40vw,520px)}
-  .band img{width:100%;height:100%;object-fit:cover}
+  .menu-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 26px}
+  .panel h3{font-size:22px;font-weight:900;padding-bottom:12px;border-bottom:3px solid var(--red);margin-bottom:6px}
+  .grp{padding:16px 0;border-bottom:1px solid var(--line)}
+  .grp h4{font-size:18px;font-weight:700}
+  .grp .d{margin:2px 0 0;font-size:15px;color:var(--muted)}
+  .pl{list-style:none;margin:8px 0 0;padding:0}
+  .pl li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:4px 0}
+  .pl b{font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .src{margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .carte{list-style:none;margin:0;padding:0;columns:2;column-gap:26px}
+  .carte li{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line);font-weight:500;color:var(--ink)}
+  .shots{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .shots figure{margin:0}
+  .shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+  .shots figcaption{margin-top:7px;font-size:15px;color:var(--muted)}
 
   /* Grocery */
-  .epicerie{background:var(--ink);color:#fff;padding:88px 0}
-  .epicerie .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
-  .epicerie figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
-  .epicerie h2{font-size:clamp(34px,4vw,52px);margin:0 0 18px}
-  .epicerie p{color:#e9d9c8;margin:0 0 16px}
-  .epicerie ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2);cursor:default}
-  .epicerie li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:20px;font-weight:700}
-  .epicerie li small{display:block;font-weight:400;font-size:16px;color:#d6c3ae}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+  .two>img{width:100%;border-radius:4px}
+  .two h2{font-size:clamp(28px,3.2vw,38px);font-weight:900;margin-bottom:14px}
+  .two p{margin:0 0 16px}
+  .rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .rows li{padding:12px 0;border-bottom:1px solid var(--line)}
+  .rows b{display:block;color:var(--ink);font-size:18px}
 
   /* Find us */
-  .find{padding:88px 0;background:var(--cream)}
-  .find .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
-  .find figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4}
-  .find figure img{width:100%;height:100%;object-fit:cover}
-  .find h2{font-size:clamp(34px,4vw,52px)}
-  .find .lead{color:var(--muted);margin:14px 0 24px}
-  .coord{list-style:none;margin:0 0 30px;padding:0;border-top:2px solid var(--ink);cursor:default}
-  .coord li{padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
-  .coord li b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
-  form{background:#fff;border-radius:var(--r);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;border:1px solid var(--line)}
-  form h3{grid-column:1/-1;font-size:26px}
-  label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+  .find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+  .coord{margin:0 0 22px;border-top:2px solid var(--ink)}
+  .coord div{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .coord dt{flex:0 0 108px;font-weight:700;color:var(--ink)}
+  .coord dd{margin:0;min-width:0;overflow-wrap:anywhere}
+  .find>div>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 60%;border-radius:4px}
+  form{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+  form h3{grid-column:1/-1;font-size:22px;font-weight:900}
+  label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:15px;font-weight:700;color:var(--ink)}
   label.full{grid-column:1/-1}
-  input,select,textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--field);border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
-  textarea{min-height:100px;resize:vertical}
-  .hint{font-weight:400;font-size:15px;color:var(--muted)}
+  input,select,textarea{width:100%;min-width:0;font:inherit;font-weight:400;font-size:16px;min-height:48px;padding:10px 12px;border:1px solid var(--field);border-radius:4px;background:#fff;color:var(--ink);caret-color:var(--red)}
+  textarea{min-height:104px;resize:vertical}
+  .hint{font-weight:400;font-size:14px;color:var(--muted)}
   .send{grid-column:1/-1}
-  .formnote{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0}
   .sent{margin:0;font-size:15px}
-  .sent:not(:empty){margin-top:14px;background:var(--cream-2);border-radius:8px;padding:12px 14px}
+  .sent:not(:empty){margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+  .formnote{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
 
-  .site-foot{background:#1a0f0a;color:#c9b6a3;font-size:15px;padding:28px 0}
-  .site-foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-  .site-foot a{color:#f3e6d6}
+  .foot{background:var(--ink);color:#d2d2d2;font-size:15px;padding:30px 0}
+  .foot .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+  .foot b,.foot a{color:#fff}
 
   .mbar{display:none}
 
   @media (max-width:980px){
     nav{display:none}
     .hero{grid-template-columns:1fr}
-    .hero-text{padding:44px 20px 40px}
-    .hero-photo{min-height:320px}
-    .menu-grid,.epicerie .wrap,.find .wrap{grid-template-columns:1fr;gap:32px}
-    .find figure{aspect-ratio:4/3}
-    .head{flex-direction:column;align-items:start}
-    .head p{min-width:0}
+    .hero-text{width:auto;justify-self:stretch;padding:36px 20px 40px}
+    .hero-photo{min-height:300px}
+    .strip dl{grid-template-columns:1fr 1fr}
+    .strip dl div{padding:16px 20px 16px 0;border-left:0;border-top:1px solid var(--line)}
+    .strip dl div:nth-child(-n+2){border-top:0}
+    .menu-grid,.two,.find{grid-template-columns:1fr;gap:26px}
   }
-  @media (max-width:640px){
-    html{scroll-padding-top:76px;scroll-padding-bottom:80px}
-    body{font-size:17px;padding-bottom:68px}
-    .bar{height:64px}
-    .brand small{display:none}
+  @media (max-width:600px){
+    html{scroll-padding-top:74px;scroll-padding-bottom:80px}
+    body{padding-bottom:70px}
+    .util .wrap{justify-content:center}
+    .util .where{display:none}
+    .bar{height:62px}
+    .brand{font-size:22px}
     .bar .btn{display:none}
-    .carte ul{columns:1}
-    form{grid-template-columns:1fr;padding:22px}
+    section{padding:42px 0}
+    .hero-photo{min-height:230px}
+    .panel,form{padding:20px 18px}
+    form{grid-template-columns:1fr}
     .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
-    .mbar .btn{width:100%}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (max-width:360px){
+    .strip dl{grid-template-columns:1fr}
+    .strip dl div:nth-child(2){border-top:1px solid var(--line)}
+    .carte{columns:1}
+    .coord div{flex-direction:column;gap:2px}
+    .coord dt{flex:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 
 <div class="notice">Maquette préparée par <a href="https://kazao.nc">Kazao</a> pour le Snack NON STOP. Aperçu non publié, les textes et les photos sont à valider ensemble.</div>
 
+<div class="util"><div class="wrap">
+  <span class="where">Leava, Futuna</span>
+  <span>Ouvert tous les jours, du petit-déjeuner au dîner · <a class="tel" href="tel:+681829668">82&nbsp;96&nbsp;68</a></span>
+</div></div>
+
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top">
-      <b>NON STOP</b><small>Snack · Épicerie · Leava, Futuna</small>
-    </a>
+    <a class="brand" href="#top">Snack <b>NON&nbsp;STOP</b></a>
     <nav aria-label="Menu principal">
       <a href="#carte">Le menu</a>
       <a href="#epicerie">L’épicerie</a>
       <a href="#infos">Nous trouver</a>
     </nav>
-    <a class="btn btn-red tel" href="tel:+681829668">Appeler le 82&nbsp;96&nbsp;68</a>
+    <a class="btn solid tel" href="tel:+681829668">Appeler le 82&nbsp;96&nbsp;68</a>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <div class="hero">
     <div class="hero-text">
-      <h1>Chez <em>NON&nbsp;STOP</em>&nbsp;: n’hésitez pas, n’hésitez plus&nbsp;!</h1>
+      <h1>Snack NON&nbsp;STOP</h1>
+      <p class="sub">N’hésitez pas, n’hésitez plus&nbsp;!</p>
       <p class="lede">Snack et épicerie à Leava, sur Futuna. Rien de tel qu’un bon repas en famille ou entre amis sur notre terrasse. Meleto et son équipe vous accueillent à toute heure pour une pause gourmande et conviviale.</p>
       <div class="cta">
-        <a class="btn btn-red" href="#carte">Voir le menu</a>
-        <a class="btn btn-line tel" href="tel:+681829668">Appeler le 82&nbsp;96&nbsp;68</a>
+        <a class="btn white" href="#carte">Voir le menu</a>
+        <a class="btn ghost tel" href="tel:+681829668">Appeler le 82&nbsp;96&nbsp;68</a>
       </div>
-      <ul class="facts">
-        <li><strong>Sur place ou à emporter</strong>le plat du jour est annoncé sur Facebook</li>
-        <li><strong>Pas besoin de réserver</strong>passez quand vous voulez</li>
-      </ul>
     </div>
     <figure class="hero-photo">
       <img src="img/salle.jpg" alt="La salle du snack, une grande table dressée avec une nappe orange et des chaises rouges" fetchpriority="high">
-      <figcaption class="cap">Notre salle, à Leava</figcaption>
     </figure>
-  </section>
+  </div>
 
-  <section class="menu" id="carte" aria-labelledby="carte-t">
+  <div class="strip"><div class="wrap">
+    <dl>
+      <div><dt>Horaires</dt><dd>Tous les jours, du petit-déjeuner au dîner</dd></div>
+      <div><dt>Adresse</dt><dd>Leava, Futuna (98620)</dd></div>
+      <div><dt>Sur place ou à emporter</dt><dd>Le plat du jour est annoncé sur Facebook</dd></div>
+      <div><dt>Réservation</dt><dd>Pas besoin de réserver, passez quand vous voulez</dd></div>
+    </dl>
+  </div></div>
+
+  <section class="grey" id="carte" aria-labelledby="carte-t">
     <div class="wrap">
       <div class="head">
         <h2 id="carte-t">Au menu</h2>
         <p>Du salé, du sucré et un plat du jour annoncé chaque jour sur notre page Facebook.</p>
       </div>
       <div class="menu-grid">
+        <div class="panel">
+          <h3>Nos rendez-vous</h3>
+          <div class="grp">
+            <h4>Le plat du jour</h4>
+            <p class="d">Sur place ou à emporter. Par exemple&nbsp;:</p>
+            <ul class="pl"><li><span>Poulet et riz</span><b>2&nbsp;000&nbsp;F</b></li><li><span>Shaomen et riz</span><b>2&nbsp;500&nbsp;F</b></li></ul>
+          </div>
+          <div class="grp">
+            <h4>Le vendredi des fajitas</h4>
+            <p class="d">Assiette de 4 fajitas, sauce faite maison.</p>
+            <ul class="pl"><li><span>Au poulet</span><b>3&nbsp;000&nbsp;F</b></li><li><span>À la viande</span><b>3&nbsp;500&nbsp;F</b></li></ul>
+          </div>
+          <div class="grp">
+            <h4>Les tacos XL gratinés</h4>
+            <ul class="pl"><li><span>Au poulet</span><b>3&nbsp;000&nbsp;F</b></li><li><span>À la viande</span><b>3&nbsp;500&nbsp;F</b></li></ul>
+          </div>
+          <div class="grp">
+            <h4>Nos sandwichs maison</h4>
+            <p class="d">Le Moana Sand’ et le Royal NS, servis avec des frites.</p>
+          </div>
+          <p class="src">Prix relevés sur nos publications de septembre à novembre 2026.</p>
+        </div>
         <div>
-          <div class="carte">
+          <div class="panel">
             <h3>À la carte</h3>
-            <ul>
+            <ul class="carte">
               <li>Sandwichs</li><li>Paninis</li><li>Poulet frit</li><li>Poisson frit</li><li>Salade de poisson</li><li>Plats combinés</li><li>Gaufres</li><li>Crêpes</li>
             </ul>
           </div>
-          <h3 class="lbl">Nos rendez-vous</h3>
-          <ul class="rdv">
-            <li><b>Le plat du jour</b><span>Par exemple poulet et riz <span class="p">2&nbsp;000&nbsp;F</span>, ou shaomen et riz <span class="p">2&nbsp;500&nbsp;F</span>, sur place ou à emporter.</span></li>
-            <li><b>Le vendredi des fajitas</b><span>Assiette de 4 fajitas au poulet <span class="p">3&nbsp;000&nbsp;F</span> ou à la viande <span class="p">3&nbsp;500&nbsp;F</span>, sauce faite maison.</span></li>
-            <li><b>Les tacos XL gratinés</b><span>Au poulet <span class="p">3&nbsp;000&nbsp;F</span> ou à la viande <span class="p">3&nbsp;500&nbsp;F</span>.</span></li>
-            <li><b>Nos sandwichs maison</b><span>Le Moana Sand’ et le Royal NS, servis avec des frites.</span></li>
+          <ul class="shots">
+            <li><figure><img src="img/poulet.jpg" alt="Poulet frit nappé de sauce et de sésame, avec des rondelles de citron vert" loading="lazy"><figcaption>Poulet frit</figcaption></figure></li>
+            <li><figure><img src="img/shaomen.jpg" alt="Nouilles sautées au poulet, chou et carottes" loading="lazy"><figcaption>Shaomen</figcaption></figure></li>
+            <li><figure><img src="img/royal-ns.jpg" alt="Sandwich Royal NS coupé en deux, servi avec des frites" loading="lazy"><figcaption>Le Royal NS</figcaption></figure></li>
+            <li><figure><img src="img/plats-chauds.jpg" alt="Trois bacs de plats chauds : nouilles, crevettes et légumes sautés" loading="lazy"><figcaption>Plats chauds du 13 décembre</figcaption></figure></li>
           </ul>
-          <p class="src">Prix relevés sur nos publications de septembre à novembre 2026.</p>
-        </div>
-        <div class="dishes">
-          <figure><img src="img/poulet.jpg" alt="Poulet frit nappé de sauce et de sésame, avec des rondelles de citron vert" loading="lazy"><figcaption class="cap">Poulet frit</figcaption></figure>
-          <figure><img src="img/shaomen.jpg" alt="Nouilles sautées au poulet, chou et carottes" loading="lazy"><figcaption class="cap">Shaomen</figcaption></figure>
-          <figure class="wide"><img src="img/royal-ns.jpg" alt="Sandwich Royal NS coupé en deux, servi avec des frites" loading="lazy"><figcaption class="cap">Le Royal NS</figcaption></figure>
         </div>
       </div>
-      <figure class="band"><img src="img/plats-chauds.jpg" alt="Trois bacs de plats chauds : nouilles, crevettes et légumes sautés" loading="lazy"><figcaption class="cap">Plats chauds du 13 décembre</figcaption></figure>
     </div>
   </section>
 
-  <section class="epicerie" id="epicerie" aria-labelledby="epicerie-t">
-    <div class="wrap">
-      <figure><img src="img/epicerie.jpg" alt="Étagères de l'épicerie : sauces, nouilles instantanées, biscuits, papier toilette" loading="lazy"><figcaption class="cap">L’épicerie</figcaption></figure>
+  <section id="epicerie" aria-labelledby="epicerie-t">
+    <div class="wrap two">
+      <img src="img/epicerie.jpg" alt="Étagères de l'épicerie : sauces, nouilles instantanées, biscuits, papier toilette" loading="lazy">
       <div>
-        <h2 id="epicerie-t">Tout ce qu’il vous faut, au même endroit</h2>
-        <p>Nouveau&nbsp;: vos produits de première nécessité sont désormais disponibles au Snack NON STOP. Passez faire un tour en venant manger.</p>
-        <ul>
-          <li>Épicerie<small>produits de première nécessité</small></li>
-          <li>Matériel de pêche<small>tout pour vos sorties, venez découvrir nos articles</small></li>
+        <h2 id="epicerie-t">L’épicerie</h2>
+        <p>Tout ce qu’il vous faut, au même endroit. Nouveau&nbsp;: vos produits de première nécessité sont désormais disponibles au Snack NON STOP. Passez faire un tour en venant manger.</p>
+        <ul class="rows">
+          <li><b>Épicerie</b>Produits de première nécessité</li>
+          <li><b>Matériel de pêche</b>Tout pour vos sorties, venez découvrir nos articles</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="find" id="infos" aria-labelledby="infos-t">
+  <section class="grey" id="infos" aria-labelledby="infos-t">
     <div class="wrap">
-      <figure><img src="img/terrasse.jpg" alt="Table de la terrasse avec un chemin de table aux motifs traditionnels, ouverte sur le jardin" loading="lazy"><figcaption class="cap">La terrasse</figcaption></figure>
-      <div>
+      <div class="head">
         <h2 id="infos-t">Nous trouver</h2>
-        <p class="lead">Une question, une commande à emporter&nbsp;? Appelez-nous ou laissez-nous un message.</p>
-        <ul class="coord">
-          <li><b>Adresse</b>Leava, Futuna (98620)</li>
-          <li><b>Horaires</b>Tous les jours, du petit-déjeuner au dîner</li>
-          <li><b>Téléphone</b><a class="tel" href="tel:+681829668">82&nbsp;96&nbsp;68</a></li>
-          <li><b>E-mail</b><a href="mailto:nstop2370@gmail.com">nstop2370@gmail.com</a></li>
-        </ul>
+        <p>Une question, une commande à emporter&nbsp;? Appelez-nous ou laissez-nous un message.</p>
+      </div>
+      <div class="find">
+        <div>
+          <dl class="coord">
+            <div><dt>Adresse</dt><dd>Leava, Futuna (98620)</dd></div>
+            <div><dt>Horaires</dt><dd>Tous les jours, du petit-déjeuner au dîner</dd></div>
+            <div><dt>Téléphone</dt><dd><a class="tel" href="tel:+681829668">82&nbsp;96&nbsp;68</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:nstop2370@gmail.com">nstop2370@gmail.com</a></dd></div>
+            <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=61557434426117">Snack NON STOP</a></dd></div>
+          </dl>
+          <img src="img/terrasse.jpg" alt="Table de la terrasse avec un chemin de table aux motifs traditionnels, ouverte sur le jardin" loading="lazy">
+        </div>
         <form id="f" novalidate>
           <h3>Votre message</h3>
           <label>Nom<input name="nom" autocomplete="name"></label>
@@ -257,7 +296,7 @@
             <select name="type"><option>Une commande à emporter</option><option>Une question</option><option>Autre chose</option></select>
           </label>
           <label class="full">Message<span class="hint">Ce que vous souhaitez, l’heure de passage</span><textarea name="msg"></textarea></label>
-          <div class="send"><button class="btn btn-red" type="submit">Envoyer</button><p class="sent" id="sent" role="status"></p></div>
+          <div class="send"><button class="btn solid" type="submit">Envoyer</button><p class="sent" id="sent" role="status"></p></div>
           <p class="formnote">Vos coordonnées servent uniquement à vous répondre.</p>
         </form>
       </div>
@@ -265,17 +304,17 @@
   </section>
 </main>
 
-<footer class="site-foot">
+<footer class="foot">
   <div class="wrap">
-    <span><strong style="color:#fff">Snack NON STOP</strong> · Leava, Futuna</span>
+    <span><b>Snack NON STOP</b> · Leava, Futuna</span>
     <span><a class="tel" href="tel:+681829668">82&nbsp;96&nbsp;68</a> · <a href="mailto:nstop2370@gmail.com">nstop2370@gmail.com</a> · <a href="https://www.facebook.com/profile.php?id=61557434426117">Facebook</a></span>
     <span>Site réalisé par <a href="https://kazao.nc">Kazao</a></span>
   </div>
 </footer>
 
 <div class="mbar">
-  <a class="btn btn-red tel" href="tel:+681829668">Appeler</a>
-  <a class="btn btn-yellow" href="#carte">Le menu</a>
+  <a class="btn solid tel" href="tel:+681829668">Appeler</a>
+  <a class="btn line" href="#carte">Le menu</a>
 </div>
 
 <script>
