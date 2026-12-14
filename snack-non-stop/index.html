@@ -12,44 +12,51 @@
 <style>
   :root{
     --ink:#24150f; --muted:#6b5849; --red:#b8321f; --red-2:#962614;
-    --yellow:#f3b33d; --cream:#fff7ea; --cream-2:#fbeed6; --line:#eedcc0; --white:#fff;
+    --yellow:#f3b33d; --cream:#fff7ea; --cream-2:#fbeed6; --line:#eedcc0; --field:#957f6b; --white:#fff;
     --r:10px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
   body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white)}
   h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:82%;line-height:1.05;letter-spacing:-.01em;margin:0}
   a{color:inherit}
   img{display:block;max-width:100%}
+  h1,h2,h3{text-wrap:balance}
+  p,li,blockquote{text-wrap:pretty}
+  ::selection{background:var(--yellow);color:var(--ink)}
+  input,textarea{caret-color:var(--red)}
+  a{text-underline-offset:3px}
   .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-  section{scroll-margin-top:90px}
 
   .notice{background:#fbf3e4;color:#6b4a12;font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid #efdcb8}
   .notice a{font-weight:700}
 
   header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:24px;height:76px}
-  .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+  .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;margin-inline-end:auto}
   .brand b{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:36px;letter-spacing:.01em;color:var(--red);line-height:1}
   .brand small{font-size:14px;color:var(--muted)}
-  nav{margin-left:auto;display:flex;gap:26px;font-weight:600;font-size:16px}
+  nav{display:flex;gap:26px;font-weight:600;font-size:16px}
   nav a{text-decoration:none}
-  nav a:hover{color:var(--red)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:inherit;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
   .btn-red{background:var(--red);color:#fff}
-  .btn-red:hover{background:var(--red-2)}
   .btn-yellow{background:var(--yellow);color:var(--ink)}
-  .btn-yellow:hover{background:#e6a226}
   .btn-line{border-color:var(--ink);color:var(--ink)}
-  .btn-line:hover{background:var(--ink);color:#fff}
-  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .site-foot a:focus-visible{outline-color:var(--yellow)}
+  @media (hover:hover){
+    nav a:hover{color:var(--red)}
+    .btn-red:hover{background:var(--red-2)}
+    .btn-yellow:hover{background:#e6a226}
+    .btn-line:hover{background:var(--ink);color:#fff}
+  }
   .tel{white-space:nowrap}
 
   /* Hero: text on cream, the dining room on the right */
-  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--cream)}
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--cream);container-type:inline-size}
   .hero-text{padding:clamp(48px,7vw,96px) clamp(20px,5vw,64px) clamp(44px,6vw,80px) max(20px,calc((100vw - 1180px)/2))}
-  .eyebrow{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
-  .hero h1{font-size:clamp(42px,5.4vw,74px);font-weight:900;margin:18px 0 22px}
+  @supports (width:1cqi){.hero-text{padding-left:max(20px,calc((100cqi - 1180px)/2))}}
+  .hero h1{font-size:clamp(42px,5.4vw,74px);font-weight:900;margin:0 0 22px}
   .hero h1 em{font-style:normal;color:var(--red)}
   .hero p.lede{font-size:clamp(18px,1.6vw,21px);color:#4d3c30;max-width:31em;margin:0 0 32px}
   .cta{display:flex;flex-wrap:wrap;gap:14px}
@@ -61,7 +68,7 @@
 
   .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
   .head h2{font-size:clamp(34px,4vw,54px)}
-  .head p{max-width:31em;color:var(--muted);margin:0}
+  .head p{max-width:31em;min-width:calc(50% - 22px);color:var(--muted);margin:0}
 
   /* Menu */
   .menu{padding:88px 0}
@@ -74,7 +81,7 @@
   .rdv li{padding:16px 0;border-bottom:1px solid var(--line)}
   .rdv b{display:block;font-family:"Archivo",sans-serif;font-stretch:82%;font-size:24px}
   .rdv span{color:#4d3c30}
-  .rdv .p{font-weight:700;color:var(--red-2);white-space:nowrap}
+  .rdv .p{font-variant-numeric:tabular-nums;font-weight:700;color:var(--red-2);white-space:nowrap}
   .src{font-size:14px;color:var(--muted);margin:12px 0 0}
   .dishes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .dishes figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1}
@@ -87,8 +94,7 @@
   .epicerie{background:var(--ink);color:#fff;padding:88px 0}
   .epicerie .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
   .epicerie figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
-  .epicerie .eyebrow{color:var(--yellow)}
-  .epicerie h2{font-size:clamp(34px,4vw,52px);margin:14px 0 18px}
+  .epicerie h2{font-size:clamp(34px,4vw,52px);margin:0 0 18px}
   .epicerie p{color:#e9d9c8;margin:0 0 16px}
   .epicerie ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2);cursor:default}
   .epicerie li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:20px;font-weight:700}
@@ -108,11 +114,13 @@
   form h3{grid-column:1/-1;font-size:26px}
   label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
   label.full{grid-column:1/-1}
-  input,select,textarea{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #d9c9b3;border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
+  input,select,textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--field);border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
   textarea{min-height:100px;resize:vertical}
-  form .btn{grid-column:1/-1;justify-self:start}
+  .hint{font-weight:400;font-size:15px;color:var(--muted)}
+  .send{grid-column:1/-1}
   .formnote{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0}
-  .sent{grid-column:1/-1;background:var(--cream-2);border-radius:8px;padding:12px 14px;font-size:15px;display:none}
+  .sent{margin:0;font-size:15px}
+  .sent:not(:empty){margin-top:14px;background:var(--cream-2);border-radius:8px;padding:12px 14px}
 
   .site-foot{background:#1a0f0a;color:#c9b6a3;font-size:15px;padding:28px 0}
   .site-foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
@@ -124,12 +132,14 @@
     nav{display:none}
     .hero{grid-template-columns:1fr}
     .hero-text{padding:44px 20px 40px}
-    .hero-photo{min-height:320px;order:-1}
+    .hero-photo{min-height:320px}
     .menu-grid,.epicerie .wrap,.find .wrap{grid-template-columns:1fr;gap:32px}
     .find figure{aspect-ratio:4/3}
     .head{flex-direction:column;align-items:start}
+    .head p{min-width:0}
   }
   @media (max-width:640px){
+    html{scroll-padding-top:76px;scroll-padding-bottom:80px}
     body{font-size:17px;padding-bottom:68px}
     .bar{height:64px}
     .brand small{display:none}
@@ -148,26 +158,25 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Snack NON STOP, accueil">
+    <a class="brand" href="#top">
       <b>NON STOP</b><small>Snack · Épicerie · Leava, Futuna</small>
     </a>
     <nav aria-label="Menu principal">
-      <a href="#carte">La carte</a>
-      <a href="#epicerie">L'épicerie</a>
+      <a href="#carte">Le menu</a>
+      <a href="#epicerie">L’épicerie</a>
       <a href="#infos">Nous trouver</a>
     </nav>
     <a class="btn btn-red tel" href="tel:+681829668">Appeler le 82&nbsp;96&nbsp;68</a>
   </div>
 </header>
 
-<main id="top">
+<main>
   <section class="hero">
     <div class="hero-text">
-      <span class="eyebrow">Snack et épicerie à Leava, Futuna</span>
-      <h1>Chez <em>NON STOP</em>&nbsp;: n'hésitez pas, n'hésitez plus&nbsp;!</h1>
-      <p class="lede">Rien de tel qu'un bon repas en famille ou entre amis sur notre terrasse. Meleto et son équipe vous accueillent à toute heure pour une pause gourmande et conviviale.</p>
+      <h1>Chez <em>NON&nbsp;STOP</em>&nbsp;: n’hésitez pas, n’hésitez plus&nbsp;!</h1>
+      <p class="lede">Snack et épicerie à Leava, sur Futuna. Rien de tel qu’un bon repas en famille ou entre amis sur notre terrasse. Meleto et son équipe vous accueillent à toute heure pour une pause gourmande et conviviale.</p>
       <div class="cta">
-        <a class="btn btn-red" href="#carte">Voir la carte</a>
+        <a class="btn btn-red" href="#carte">Voir le menu</a>
         <a class="btn btn-line tel" href="tel:+681829668">Appeler le 82&nbsp;96&nbsp;68</a>
       </div>
       <ul class="facts">
@@ -200,7 +209,7 @@
             <li><b>Le plat du jour</b><span>Par exemple poulet et riz <span class="p">2&nbsp;000&nbsp;F</span>, ou shaomen et riz <span class="p">2&nbsp;500&nbsp;F</span>, sur place ou à emporter.</span></li>
             <li><b>Le vendredi des fajitas</b><span>Assiette de 4 fajitas au poulet <span class="p">3&nbsp;000&nbsp;F</span> ou à la viande <span class="p">3&nbsp;500&nbsp;F</span>, sauce faite maison.</span></li>
             <li><b>Les tacos XL gratinés</b><span>Au poulet <span class="p">3&nbsp;000&nbsp;F</span> ou à la viande <span class="p">3&nbsp;500&nbsp;F</span>.</span></li>
-            <li><b>Nos sandwichs maison</b><span>Le Moana Sand' et le Royal NS, servis avec des frites.</span></li>
+            <li><b>Nos sandwichs maison</b><span>Le Moana Sand’ et le Royal NS, servis avec des frites.</span></li>
           </ul>
           <p class="src">Prix relevés sur nos publications de septembre à novembre 2026.</p>
         </div>
@@ -216,11 +225,10 @@
 
   <section class="epicerie" id="epicerie" aria-labelledby="epicerie-t">
     <div class="wrap">
-      <figure><img src="img/epicerie.jpg" alt="Étagères de l'épicerie : sauces, nouilles instantanées, biscuits, papier toilette" loading="lazy"><figcaption class="cap">L'épicerie</figcaption></figure>
+      <figure><img src="img/epicerie.jpg" alt="Étagères de l'épicerie : sauces, nouilles instantanées, biscuits, papier toilette" loading="lazy"><figcaption class="cap">L’épicerie</figcaption></figure>
       <div>
-        <span class="eyebrow">Nouveau</span>
-        <h2 id="epicerie-t">Tout ce qu'il vous faut, au même endroit</h2>
-        <p>Vos produits de première nécessité sont désormais disponibles au Snack NON STOP. Passez faire un tour en venant manger.</p>
+        <h2 id="epicerie-t">Tout ce qu’il vous faut, au même endroit</h2>
+        <p>Nouveau&nbsp;: vos produits de première nécessité sont désormais disponibles au Snack NON STOP. Passez faire un tour en venant manger.</p>
         <ul>
           <li>Épicerie<small>produits de première nécessité</small></li>
           <li>Matériel de pêche<small>tout pour vos sorties, venez découvrir nos articles</small></li>
@@ -245,12 +253,11 @@
           <h3>Votre message</h3>
           <label>Nom<input name="nom" autocomplete="name"></label>
           <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
-          <label class="full">C'est pour
+          <label class="full">C’est pour
             <select name="type"><option>Une commande à emporter</option><option>Une question</option><option>Autre chose</option></select>
           </label>
-          <label class="full">Message<textarea name="msg" placeholder="Ce que vous souhaitez, l'heure de passage..."></textarea></label>
-          <button class="btn btn-red" type="submit">Envoyer</button>
-          <p class="sent" id="sent" role="status">Ceci est une maquette&nbsp;: sur le site final, votre message arrivera directement dans la boîte mail du Snack NON STOP.</p>
+          <label class="full">Message<span class="hint">Ce que vous souhaitez, l’heure de passage</span><textarea name="msg"></textarea></label>
+          <div class="send"><button class="btn btn-red" type="submit">Envoyer</button><p class="sent" id="sent" role="status"></p></div>
           <p class="formnote">Vos coordonnées servent uniquement à vous répondre.</p>
         </form>
       </div>
@@ -268,13 +275,13 @@
 
 <div class="mbar">
   <a class="btn btn-red tel" href="tel:+681829668">Appeler</a>
-  <a class="btn btn-yellow" href="#carte">La carte</a>
+  <a class="btn btn-yellow" href="#carte">Le menu</a>
 </div>
 
 <script>
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    document.getElementById('sent').style.display = 'block';
+    document.getElementById('sent').textContent = "Ceci est une maquette\u00a0: sur le site final, votre message arrivera directement dans la boîte mail du Snack NON STOP.";
   });
 </script>
 </body>

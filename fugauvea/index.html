@@ -9,51 +9,58 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Lilita+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Lilita+One&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#1b2559; --navy-2:#253173; --ink:#17203d; --muted:#58627c;
     --teal:#1f7487; --teal-2:#175c6c; --palm:#7cc4b8; --mist:#eaf5f3;
-    --sand:#f7f2e8; --line:#e3dccd; --white:#fff;
+    --sand:#f7f2e8; --line:#e3dccd; --field:#7f889e; --white:#fff;
     --r:10px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
   body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--ink);background:var(--white)}
   h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:88%;line-height:1.08;letter-spacing:-.01em;margin:0}
   a{color:inherit}
   img{display:block;max-width:100%}
+  h1,h2,h3{text-wrap:balance}
+  p,li,blockquote{text-wrap:pretty}
+  ::selection{background:var(--palm);color:var(--ink)}
+  input,textarea{caret-color:var(--teal)}
+  a{text-underline-offset:3px}
   .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-  section{scroll-margin-top:90px}
 
   .notice{background:#fbf3e4;color:#6b4a12;font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px solid #efdcb8}
   .notice a{font-weight:700}
 
   header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:24px;height:76px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
   .brand img{width:52px;height:auto}
   .brand b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:26px;color:var(--navy);letter-spacing:.02em;line-height:1}
   .brand small{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:3px}
-  nav{margin-left:auto;display:flex;gap:24px;font-weight:600;font-size:16px}
+  nav{display:flex;gap:24px;font-weight:600;font-size:16px}
   nav a{text-decoration:none;color:var(--ink)}
-  nav a:hover{color:var(--teal)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:inherit;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
   .btn-teal{background:var(--teal);color:#fff}
-  .btn-teal:hover{background:var(--teal-2)}
   .btn-palm{background:var(--palm);color:var(--navy)}
-  .btn-palm:hover{background:#9ad3c9}
   .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
-  .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
   .btn-navy{background:var(--navy);color:#fff}
-  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--palm);outline-offset:2px}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+  .hero :focus-visible,.ateliers :focus-visible,.site-foot :focus-visible{outline-color:var(--palm)}
+  @media (hover:hover){
+    nav a:hover{color:var(--teal)}
+    .btn-teal:hover{background:var(--teal-2)}
+    .btn-palm:hover{background:#9ad3c9}
+    .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  }
   .tel{white-space:nowrap}
 
   /* Hero */
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--navy);color:#fff}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--navy);color:#fff;container-type:inline-size}
   .hero-text{padding:clamp(48px,7vw,92px) clamp(20px,5vw,64px) clamp(44px,6vw,76px) max(20px,calc((100vw - 1180px)/2))}
-  .eyebrow{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--palm)}
-  .hero h1{font-size:clamp(36px,4.3vw,58px);font-weight:900;margin:18px 0 22px}
+  @supports (width:1cqi){.hero-text{padding-left:max(20px,calc((100cqi - 1180px)/2))}}
+  .hero h1{font-size:clamp(36px,4.3vw,58px);font-weight:900;margin:0 0 22px}
   .hero h1 em{font-style:normal;color:var(--palm)}
   .hero p.lede{font-size:clamp(18px,1.6vw,21px);color:#d5dcf0;max-width:32em;margin:0 0 32px}
   .cta{display:flex;flex-wrap:wrap;gap:14px}
@@ -65,7 +72,6 @@
 
   .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
   .head h2{font-size:clamp(32px,3.6vw,48px);color:var(--navy)}
-  .head h2 small{display:block;font-family:"Source Sans 3",sans-serif;font-stretch:100%;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
   .head p{max-width:30em;color:var(--muted);margin:0}
 
   /* Cars: a price list, then the photos */
@@ -73,24 +79,23 @@
   .cars-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
   .prices{cursor:default}
   .prices h3{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
-  .prices table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:28px;border-top:2px solid var(--navy)}
+  .prices table{width:100%;border-collapse:collapse;margin-bottom:28px;border-top:2px solid var(--navy)}
   .prices td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
   .prices td:first-child{font-weight:700;font-size:20px;color:var(--navy)}
-  .prices td.box{color:var(--muted);font-size:16px;width:30%}
-  .prices td.p{width:38%}
-  .prices td.p{text-align:right;font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:800;font-size:21px;color:var(--navy);white-space:nowrap}
+  .prices .box{display:block;font-weight:400;font-size:16px;color:var(--muted)}
+  .prices td.p{font-variant-numeric:tabular-nums;text-align:right;font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:800;font-size:21px;color:var(--navy);white-space:nowrap}
   .prices td.p span{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:15px;color:var(--muted)}
   .extra{background:var(--sand);border-radius:var(--r);padding:18px 22px;color:#4a4536;font-size:17px}
   .extra b{color:var(--navy)}
   .car-photos{display:grid;gap:16px}
   .car-photos figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2}
   .car-photos img{width:100%;height:100%;object-fit:cover}
+  .car-photos figure,.row figure{outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
 
   /* Bikes and kayak */
   .bikes{background:var(--mist);padding:64px 0}
   .bikes .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
   .bikes h2{font-size:clamp(30px,3.2vw,42px);color:var(--navy)}
-  .bikes h2 small{display:block;font-family:"Source Sans 3",sans-serif;font-stretch:100%;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
   .opt{border-top:2px solid var(--navy);padding-top:16px;cursor:default}
   .opt h3{font-size:26px;color:var(--navy);margin-bottom:8px}
   .opt .big{font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:900;font-size:30px;color:var(--teal);margin:0 0 6px}
@@ -99,7 +104,6 @@
   /* Rooms */
   .rooms{padding:88px 0}
   .rooms-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-  .rooms p.intro{color:#3c4660;margin:0 0 24px}
   .info{list-style:none;margin:0 0 28px;padding:0;border-top:2px solid var(--navy);cursor:default}
   .info li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
   .info li b{color:var(--navy)}
@@ -119,7 +123,6 @@
   .ateliers{background:var(--navy);color:#fff;padding:88px 0}
   .ateliers .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
   .ateliers h2{font-size:clamp(32px,3.6vw,46px)}
-  .ateliers h2 small{display:block;font-family:"Source Sans 3",sans-serif;font-stretch:100%;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--palm);margin-bottom:10px}
   .ateliers .lead{color:#c2cbe6;margin:16px 0 26px}
   .ws{list-style:none;margin:0;padding:0;cursor:default}
   .ws li{padding:18px 0;border-top:1px solid rgba(255,255,255,.16)}
@@ -133,10 +136,10 @@
   .book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
   .book h2{font-size:clamp(34px,3.8vw,50px);color:var(--navy)}
   .book .lead{color:var(--muted);margin:16px 0 26px}
-  .direct a{display:block;text-decoration:none;margin-bottom:8px}
-  .direct .big{font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:900;font-size:38px;color:var(--teal)}
-  .direct .big small{font-family:"Source Sans 3",sans-serif;font-size:16px;font-weight:700;color:var(--muted);margin-left:8px}
-  .direct .mail{font-size:19px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+  .direct a{display:block;margin-bottom:8px}
+  .direct .big{font-family:"Archivo",sans-serif;font-stretch:88%;font-weight:900;font-size:38px;color:var(--teal);text-decoration-thickness:2px;text-underline-offset:7px}
+  .direct .big small{display:inline-block;font-family:"Source Sans 3",sans-serif;font-size:16px;font-weight:700;color:var(--muted);margin-left:8px}
+  .direct .mail{font-size:19px;font-weight:600;color:var(--navy);text-underline-offset:4px}
   .coord{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--navy);cursor:default}
   .coord li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
   .coord li b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
@@ -144,11 +147,13 @@
   form h3{grid-column:1/-1;font-size:24px;color:var(--navy)}
   label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
   label.full{grid-column:1/-1}
-  input,select,textarea{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #cfd5e2;border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
+  input,select,textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--field);border-radius:8px;background:#fff;color:var(--ink);min-height:48px}
   textarea{min-height:110px;resize:vertical}
-  form .btn{grid-column:1/-1;justify-self:start}
+  .hint{font-weight:400;font-size:15px;color:var(--muted)}
+  .send{grid-column:1/-1}
   .formnote{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0}
-  .sent{grid-column:1/-1;background:var(--mist);border-radius:8px;padding:12px 14px;font-size:15px;display:none}
+  .sent{margin:0;font-size:15px}
+  .sent:not(:empty){margin-top:14px;background:var(--mist);border-radius:8px;padding:12px 14px}
 
   .site-foot{background:#121a40;color:#a9b2d0;font-size:15px;padding:28px 0}
   .site-foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
@@ -160,13 +165,14 @@
     nav{display:none}
     .hero{grid-template-columns:1fr}
     .hero-text{padding:44px 20px 40px}
-    .hero-photo{min-height:300px;order:-1}
+    .hero-photo{min-height:300px}
     .cars-grid,.rooms-grid,.ateliers .wrap,.book .wrap{grid-template-columns:1fr;gap:32px}
     .bikes .wrap{grid-template-columns:1fr;gap:26px}
     .car-photos{grid-template-columns:1fr 1fr}
     .head{flex-direction:column;align-items:start}
   }
   @media (max-width:640px){
+    html{scroll-padding-top:76px;scroll-padding-bottom:80px}
     body{font-size:17px;padding-bottom:68px}
     .bar{height:64px}
     .brand img{width:44px}
@@ -176,7 +182,6 @@
     .row{flex-direction:column}
     .row figure{flex:none;width:100%}
     .amen{columns:1}
-    .prices td.box{display:none}
     form{grid-template-columns:1fr;padding:22px}
     .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
     .mbar .btn{width:100%}
@@ -190,7 +195,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="FugaUvea Locations, accueil">
+    <a class="brand" href="#top">
       <img src="img/logo.png" alt="">
       <span><b>FugaUvea Locations</b><small>Depuis 2013 sur Wallis</small></span>
     </a>
@@ -205,12 +210,11 @@
   </div>
 </header>
 
-<main id="top">
+<main>
   <section class="hero">
     <div class="hero-text">
-      <span class="eyebrow">Tepa, Wallis · Ha'u ke ta olo&nbsp;!</span>
-      <h1>Bien plus qu'une location&nbsp;: la liberté de découvrir <em>Wallis</em> en toute sérénité</h1>
-      <p class="lede">Voitures, vélos et kayak, chambres chez l'habitant et ateliers d'artisanat uvéen. Tout pour un merveilleux séjour.</p>
+      <h1>Bien plus qu’une location&nbsp;: la liberté de découvrir <em>Wallis</em> en toute sérénité</h1>
+      <p class="lede"><span lang="wls">Ha'u ke ta olo</span>&nbsp;! À Tepa, nous louons des voitures, des vélos et des kayaks, nous accueillons chez nous et nous partageons l’artisanat d’Uvea. Tout pour un merveilleux séjour.</p>
       <div class="cta">
         <a class="btn btn-palm" href="#reserver">Réserver un véhicule</a>
         <a class="btn btn-line tel" href="https://wa.me/681827070">WhatsApp 82&nbsp;70&nbsp;70</a>
@@ -229,22 +233,22 @@
   <section class="cars" id="voitures" aria-labelledby="voitures-t">
     <div class="wrap">
       <div class="head">
-        <h2 id="voitures-t"><small>Lue motokā · Car rental</small>Nos voitures</h2>
+        <h2 id="voitures-t">Nos voitures</h2>
         <p>Citadines et 4x4, en boîte manuelle ou automatique, pour les particuliers. Tarifs à la journée au 9 novembre 2026.</p>
       </div>
       <div class="cars-grid">
         <div class="prices">
           <h3>Citadines 4x2</h3>
           <table>
-            <tr><td>Sandero</td><td class="box">Manuelle</td><td class="p">8&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Logan</td><td class="box">Manuelle</td><td class="p">8&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Chery Tiggo</td><td class="box">Automatique</td><td class="p">10&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
+            <tr><td>Sandero <span class="box">Manuelle</span></td><td class="p">8&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
+            <tr><td>Logan <span class="box">Manuelle</span></td><td class="p">8&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
+            <tr><td>Chery Tiggo <span class="box">Automatique</span></td><td class="p">10&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
           </table>
           <h3>4x4</h3>
           <table>
-            <tr><td>Foton</td><td class="box">Manuelle</td><td class="p">12&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Hilux</td><td class="box">Manuelle</td><td class="p">12&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
-            <tr><td>Suzuki Jimny</td><td class="box">Manuelle</td><td class="p">10&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
+            <tr><td>Foton <span class="box">Manuelle</span></td><td class="p">12&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
+            <tr><td>Hilux <span class="box">Manuelle</span></td><td class="p">12&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
+            <tr><td>Suzuki Jimny <span class="box">Manuelle</span></td><td class="p">10&nbsp;000&nbsp;F <span>/ jour</span></td></tr>
           </table>
           <p class="extra"><b>Livraison&nbsp;: 1&nbsp;000&nbsp;F · Récupération&nbsp;: 1&nbsp;000&nbsp;F.</b> Le tarif baisse avec la durée de la location&nbsp;: demandez-nous le prix pour votre séjour.</p>
         </div>
@@ -258,7 +262,7 @@
 
   <section class="bikes" id="velos" aria-labelledby="velos-t">
     <div class="wrap">
-      <h2 id="velos-t"><small>Tahi ʻū pule'aki · Other options</small>Vélos et kayak</h2>
+      <h2 id="velos-t">Vélos et kayak</h2>
       <div class="opt">
         <h3>Location de vélos</h3>
         <p class="big">800&nbsp;F par jour</p>
@@ -275,8 +279,8 @@
   <section class="rooms" id="chambres" aria-labelledby="chambres-t">
     <div class="wrap">
       <div class="head">
-        <h2 id="chambres-t"><small>Nofo'aga · Homestay</small>Nos chambres chez l'habitant</h2>
-        <p>Dans une ambiance chaleureuse et conviviale, un cadre confortable pour vous détendre, que vous soyez en vacances, en déplacement professionnel ou simplement de passage sur l'île.</p>
+        <h2 id="chambres-t">Nos chambres chez l’habitant</h2>
+        <p>Dans une ambiance chaleureuse et conviviale, un cadre confortable pour vous détendre, que vous soyez en vacances, en déplacement professionnel ou simplement de passage sur l’île.</p>
       </div>
       <div class="rooms-grid">
         <div>
@@ -296,7 +300,7 @@
             <li>Repas sur place et sur commande</li>
           </ul>
           <blockquote>
-            <p lang="en">« Great Airbnb! Has a nice outdoor kitchen, fast wifi, super clean and large bedroom and bathroom. Nice garden, well-organized, and the host is super nice! »</p>
+            <p lang="en">«&#8239;Great Airbnb! Has a nice outdoor kitchen, fast wifi, super clean and large bedroom and bathroom. Nice garden, well-organized, and the host is super nice!&#8239;»</p>
             <footer>Lukas, Browning (Montana) · avis laissé sur Airbnb</footer>
           </blockquote>
         </div>
@@ -316,12 +320,12 @@
   <section class="ateliers" id="ateliers" aria-labelledby="ateliers-t">
     <div class="wrap">
       <div>
-        <h2 id="ateliers-t"><small>Confection</small>Découvrez l'artisanat d'Uvea</h2>
+        <h2 id="ateliers-t">Découvrez l’artisanat d’Uvea</h2>
         <p class="lead">Pendant votre séjour, apprenez à faire vous-même un souvenir unique à emporter.</p>
         <ul class="ws">
-          <li><h3>Teinture traditionnelle sur tissu <i>kupesi · handmade print</i></h3><p>Découvrez le kupesi, une méthode de teinture sur tissu typique d'Uvea.</p></li>
-          <li><h3>Colliers et couronnes <i>tui kahoa, laga pale</i></h3><p>À Uvea, on porte la nature sur soi&nbsp;: apprenez à faire votre propre collier ou couronne de fleurs, ou de coquillages.</p></li>
-          <li><h3>Artisanat végétal <i>fai lau-ʻakau</i></h3><p>Nattes, fale traditionnels, accessoires de danse&nbsp;: le pandanus est essentiel dans la culture uvéenne. Découvrez sa préparation et confectionnez vos petits accessoires made in Uvea.</p></li>
+          <li><h3>Teinture traditionnelle sur tissu <i><span lang="wls">kupesi</span> · <span lang="en">handmade print</span></i></h3><p>Découvrez le kupesi, une méthode de teinture sur tissu typique d’Uvea.</p></li>
+          <li><h3>Colliers et couronnes <i lang="wls">tui kahoa, laga pale</i></h3><p>À Uvea, on porte la nature sur soi&nbsp;: apprenez à faire votre propre collier ou couronne de fleurs, ou de coquillages.</p></li>
+          <li><h3>Artisanat végétal <i lang="wls">fai lau-ʻakau</i></h3><p>Nattes, fale traditionnels, accessoires de danse&nbsp;: le pandanus est essentiel dans la culture uvéenne. Découvrez sa préparation et confectionnez vos petits accessoires made in Uvea.</p></li>
         </ul>
       </div>
       <figure><img src="img/kupesi.jpg" alt="Tissus imprimés de motifs traditionnels, dont une carte de Wallis" loading="lazy"><figcaption class="cap">Tissus imprimés</figcaption></figure>
@@ -354,9 +358,8 @@
         </label>
         <label>Du<input name="debut" type="date"></label>
         <label>Au<input name="fin" type="date"></label>
-        <label class="full">Message<textarea name="msg" placeholder="Modèle souhaité, lieu de livraison, nombre de personnes..."></textarea></label>
-        <button class="btn btn-teal" type="submit">Envoyer ma demande</button>
-        <p class="sent" id="sent" role="status">Ceci est une maquette&nbsp;: sur le site final, votre demande arrivera directement dans la boîte mail de FugaUvea Locations.</p>
+        <label class="full">Message<span class="hint">Modèle souhaité, lieu de livraison, nombre de personnes</span><textarea name="msg"></textarea></label>
+        <div class="send"><button class="btn btn-teal" type="submit">Envoyer ma demande</button><p class="sent" id="sent" role="status"></p></div>
         <p class="formnote">Vos coordonnées servent uniquement à vous répondre.</p>
       </form>
     </div>
@@ -380,7 +383,7 @@
 <script>
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    document.getElementById('sent').style.display = 'block';
+    document.getElementById('sent').textContent = "Ceci est une maquette\u00a0: sur le site final, votre demande arrivera directement dans la boîte mail de FugaUvea Locations.";
   });
 </script>
 </body>
