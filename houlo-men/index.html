@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gîte Houlo-Men, bungalows, camping et table d’hôte à Hienghène (maquette)</title>
+<meta name="description" content="Maquette de page d’accueil préparée par Kazao pour le gîte Houlo-Men, tribu de Ouanpouès, à Hienghène.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#1d5c38; --brand-d:#154529;
+    --ink:#151515; --text:#2c302d; --muted:#59605b; --line:#d6dad7; --field:#727b75; --bg:#f3f4f3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{margin:0;font-family:"Noto Sans",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-underline-offset:3px}
+  h1,h2,h3{margin:0;color:var(--ink);line-height:1.15;text-wrap:balance}
+  p,li,dd,figcaption{text-wrap:pretty}
+  ::selection{background:var(--brand);color:#fff}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .util :focus-visible,.hero-box :focus-visible,.foot :focus-visible{outline-color:#fff}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  .tel{white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .notice{background:#fbf3e4;color:#6b4a12;font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #efdcb8}
+  .notice a{font-weight:700}
+
+  .util{background:var(--ink);color:#fff;font-size:14px}
+  .util .wrap{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+  .util a{font-weight:700}
+
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:28px;height:76px}
+  .brand{display:flex;align-items:center;align-self:stretch;margin-right:auto;text-decoration:none;color:var(--brand-d);font-size:25px;font-weight:800;letter-spacing:-.01em}
+  nav{display:flex;gap:26px}
+  nav a{font-size:15px;font-weight:700;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:3px solid transparent}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;text-align:center;line-height:1.25;border-radius:4px;border:2px solid var(--brand);font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+  .btn.solid{background:var(--brand);color:#fff}
+  .btn.line{background:#fff;color:var(--brand-d)}
+  .btn.white{background:#fff;color:var(--ink);border-color:#fff}
+  @media (hover:hover){
+    nav a:hover{border-bottom-color:var(--brand)}
+    .btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+    .btn.line:hover{background:var(--brand);color:#fff}
+    .btn.white:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  }
+
+  /* Hero: beach photo, the name in a flat green block */
+  .hero{display:grid;background:var(--brand-d)}
+  .hero>*{grid-area:1/1}
+  .hero-img{width:100%;height:clamp(400px,42vw,560px);object-fit:cover;object-position:50% 62%}
+  .hero-in{z-index:1;align-self:end;padding-bottom:40px}
+  .hero-box{max-width:540px;background:var(--brand-d);color:#fff;padding:30px 32px 32px;border-radius:4px}
+  .hero-box h1{color:#fff;font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+  .hero-box p{margin:0 0 22px;font-size:18px}
+
+  /* Booking request */
+  .book{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 38px}
+  .book h2{font-size:24px;font-weight:800;margin-bottom:18px}
+  form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 18px;align-items:end}
+  label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:15px;font-weight:700;color:var(--ink)}
+  .c2{grid-column:span 2}
+  input,select{width:100%;min-width:0;font:inherit;font-weight:400;font-size:16px;min-height:48px;padding:9px 12px;border:1px solid var(--field);border-radius:4px;background:#fff;color:var(--ink);caret-color:var(--brand)}
+  .send .btn{width:100%}
+  .sent{grid-column:1/-1;margin:0;font-size:15px}
+  .sent:not(:empty){background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+  .sent:empty{position:absolute}
+  .hint{grid-column:1/-1;margin:0;font-size:15px;color:var(--muted)}
+
+  section{padding:58px 0;scroll-margin-top:-15px}
+  .head{margin-bottom:26px}
+  .head h2{font-size:clamp(27px,3vw,35px);font-weight:800}
+  .head p{margin:10px 0 0;max-width:44em}
+  .alt{background:#fff;border-block:1px solid var(--line)}
+
+  /* Three ways to stay */
+  .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:22px;font-weight:800}
+  .card p{margin:0}
+  .price{margin:8px 0 14px;color:var(--muted)}
+  .price b{font-size:27px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .card .btn{margin-top:auto}
+
+  /* Bungalows */
+  .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start}
+  .shots{display:flex;gap:12px;margin:0}
+  .shots figure{margin:0;flex:var(--ar) 1 0;min-width:0}
+  .shots img{width:100%;aspect-ratio:var(--ar);object-fit:cover;border-radius:4px}
+  figcaption{font-size:15px;color:var(--muted);padding-top:7px}
+  .facts{margin:0 0 22px;border-top:2px solid var(--ink)}
+  .facts div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .facts dt{font-weight:700;color:var(--ink)}
+  .facts dd{margin:0;text-align:right}
+  .sub{font-size:19px;font-weight:800;margin-bottom:8px}
+  .equip{margin:0 0 24px;padding:0 0 0 20px;columns:2;column-gap:30px}
+  .equip li{break-inside:avoid;padding:3px 0}
+
+  /* Table d'hote */
+  .dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .dishes figure{margin:0}
+  .dishes img{width:100%;border-radius:4px}
+  .dishes .wide{grid-column:1/-1}
+  .dishes .wide img{aspect-ratio:2.14/1;object-fit:cover}
+  .small{margin:0 0 22px;font-size:16px;color:var(--muted)}
+
+  /* Camping and activities */
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 24px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .tile h3{font-size:22px;font-weight:800}
+  .tile p,.tile ul{margin:0}
+  .tile ul{padding-left:20px}
+  .tile li{padding:2px 0}
+  .tile .facts{align-self:stretch;margin:4px 0 6px}
+  .tile .btn{margin-top:auto}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+  .panel h3{font-size:19px;font-weight:800;margin-bottom:10px}
+  .panel p{margin:0 0 8px}
+  .panel p:last-of-type{flex:1;margin-bottom:0}
+  .panel .lien{margin:0}
+  .panel .lien a{display:inline-block;padding:10px 0}
+  .panel .big{font-size:32px;font-weight:800;color:var(--ink);line-height:1.2}
+  .panel .btn{margin-top:18px}
+  .panel a{overflow-wrap:anywhere}
+
+  .foot{background:var(--ink);color:#d2d6d3;font-size:15px;padding:30px 0}
+  .foot .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+  .foot b,.foot a{color:#fff}
+
+  .mbar{display:none}
+
+  @media (max-width:1020px){
+    nav{display:none}
+    form{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .cards{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr;gap:32px}
+    .contact{grid-template-columns:1fr}
+  }
+  @media (min-width:701px) and (max-width:1020px){
+    .card:last-child{grid-column:1/-1;width:calc(50% - 12px);justify-self:center}
+  }
+  @media (max-width:700px){
+    html{scroll-padding-top:80px;scroll-padding-bottom:80px}
+    body{padding-bottom:70px}
+    .util .wrap{justify-content:center;text-align:center}
+    .util .where{display:none}
+    .bar{height:62px}
+    .brand{font-size:21px}
+    .bar .btn{display:none}
+    .hero{display:block}
+    .hero-in{width:100%;padding:0}
+    .hero-box{max-width:none;border-radius:0;padding:26px 20px 28px}
+    .hero-img{height:270px}
+    section{padding:42px 0;scroll-margin-top:-17px}
+    form{grid-template-columns:1fr 1fr}
+    .c2,.send{grid-column:1/-1}
+    .cards,.two{grid-template-columns:1fr}
+    .equip{columns:1}
+    .facts div{flex-direction:column;gap:2px}
+    .facts dd{text-align:left}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+  }
+  @media (max-width:359px){form{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body id="top">
+
+<div class="notice">Maquette préparée par <a href="https://kazao.nc">Kazao</a> pour le gîte Houlo-Men. Aperçu non publié, les textes et les photos sont à valider ensemble.</div>
+
+<div class="util"><div class="wrap">
+  <span class="where">Tribu de Ouanpouès, Hienghène</span>
+  <span>Ouvert tous les jours, de 6&nbsp;h à 18&nbsp;h · <a class="tel" href="tel:+687839162">83&nbsp;91&nbsp;62</a></span>
+</div></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Gîte Houlo-Men</a>
+    <nav aria-label="Menu principal">
+      <a href="#bungalows">Bungalows</a>
+      <a href="#table">Table d’hôte</a>
+      <a href="#camping">Camping et activités</a>
+      <a href="#contact">Contact et accès</a>
+    </nav>
+    <a class="btn solid" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-box">
+        <h1>Gîte Houlo-Men, en bord de mer à Hienghène</h1>
+        <p>Jean-Yves Poadjaoo et sa famille vous accueillent à la tribu de Ouanpouès, face à l’îlot Thigit&nbsp;: bungalows, camping et table d’hôte.</p>
+        <a class="btn white" href="#reserver">Réserver un séjour</a>
+      </div>
+    </div>
+    <img class="hero-img" src="img/plage.jpg" width="1600" height="1200" alt="La plage du gîte, bordée de cocotiers, avec les bungalows sous les arbres">
+  </div>
+
+  <div class="book">
+    <div class="wrap">
+      <h2 id="reserver">Demande de réservation</h2>
+      <form id="resa" novalidate>
+        <label class="c2">Je souhaite réserver
+          <select name="quoi" id="quoi">
+            <option>Un bungalow</option>
+            <option>Un emplacement de camping</option>
+            <option>Un repas à la table d’hôte</option>
+            <option>Une activité à la tribu</option>
+          </select>
+        </label>
+        <label>Arrivée<input name="debut" type="date"></label>
+        <label>Départ<input name="fin" type="date"></label>
+        <label class="c2">Nombre de personnes<input name="pers" type="number" min="1" inputmode="numeric"></label>
+        <label class="c2">Nom<input name="nom" autocomplete="name"></label>
+        <label class="c2">Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+        <div class="c2 send"><button class="btn solid" type="submit">Envoyer ma demande</button></div>
+        <p class="sent" id="sent" role="status"></p>
+        <p class="hint">Réservation souhaitée la veille au plus tard. Vous pouvez aussi appeler le <a class="tel" href="tel:+687839162">83&nbsp;91&nbsp;62</a>.</p>
+      </form>
+    </div>
+  </div>
+
+  <section aria-labelledby="sejour-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="sejour-t">Trois façons de profiter du gîte</h2>
+        <p>Un endroit paisible, à 8&nbsp;km au nord du village de Hienghène.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <img src="img/bungalow.jpg" width="1200" height="900" alt="Bungalow en bois aux murs jaunes, sur la pelouse, entre les cocotiers" loading="lazy">
+          <div class="card-body">
+            <h3>Bungalows</h3>
+            <p>4&nbsp;bungalows avec eau chaude, pour 16&nbsp;personnes en tout.</p>
+            <p class="price">à partir de <b>9&nbsp;500&nbsp;F</b> la nuit pour&nbsp;2</p>
+            <a class="btn line" href="#reserver" data-v="0">Réserver un bungalow</a>
+          </div>
+        </li>
+        <li class="card">
+          <img src="img/bord-de-mer.jpg" width="1200" height="900" alt="Le bord de mer vu depuis l’ombre des arbres du terrain" loading="lazy">
+          <div class="card-body">
+            <h3>Camping</h3>
+            <p>Des emplacements pour vos tentes, avec vue sur la mer.</p>
+            <p class="price"><b>1&nbsp;000&nbsp;F</b> par adulte et par jour</p>
+            <a class="btn line" href="#reserver" data-v="1">Réserver un emplacement</a>
+          </div>
+        </li>
+        <li class="card">
+          <img src="img/table.jpg" width="1200" height="900" alt="Plats faits maison posés sur une table, dont une grande pizza" loading="lazy">
+          <div class="card-body">
+            <h3>Table d’hôte</h3>
+            <p>Produits du terroir et fruits de mer, sur réservation.</p>
+            <p class="price">menu à <b>3&nbsp;000&nbsp;F</b></p>
+            <a class="btn line" href="#reserver" data-v="2">Réserver un repas</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="bungalows" aria-labelledby="bungalows-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="bungalows-t">Les bungalows</h2>
+        <p>Vous séjournez dans des bungalows équipés, avec eau chaude, à quelques pas de la plage.</p>
+      </div>
+      <div class="split">
+        <div class="shots">
+          <figure style="--ar:.5625"><img src="img/terrasse.jpg" width="800" height="1422" alt="Terrasse en bois d’un bungalow, avec une table" loading="lazy"><figcaption>La terrasse</figcaption></figure>
+          <figure style="--ar:.5625"><img src="img/chambre.jpg" width="800" height="1422" alt="Intérieur d’un bungalow, avec un lit sous la charpente en bois" loading="lazy"><figcaption>L’intérieur</figcaption></figure>
+          <figure style="--ar:.5625"><img src="img/vue-mer.jpg" width="800" height="1422" alt="La mer vue depuis la terrasse d’un bungalow, derrière les arbres" loading="lazy"><figcaption>La vue sur la mer</figcaption></figure>
+        </div>
+        <div>
+          <dl class="facts">
+            <div><dt>Capacité</dt><dd>4&nbsp;bungalows, 16&nbsp;personnes</dd></div>
+            <div><dt>Nuitée pour 2&nbsp;personnes</dt><dd>à partir de <span class="num">9&nbsp;500&nbsp;F</span></dd></div>
+            <div><dt>Personne supplémentaire</dt><dd>à partir de <span class="num">1&nbsp;500&nbsp;F</span></dd></div>
+            <div><dt>Taxe de séjour</dt><dd>incluse</dd></div>
+          </dl>
+          <h3 class="sub">Équipements</h3>
+          <ul class="equip">
+            <li>Eau chaude</li>
+            <li>Salle de bain privée</li>
+            <li>Lit en 140, lit en 90 et lits superposés</li>
+            <li>Coin cuisine</li>
+            <li>Réfrigérateur</li>
+            <li>Bouilloire</li>
+            <li>Télévision</li>
+            <li>Terrasse</li>
+            <li>Terrain ombragé</li>
+          </ul>
+          <a class="btn solid" href="#reserver" data-v="0">Réserver un bungalow</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="table" aria-labelledby="table-t">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="table-t">La table d’hôte</h2>
+        <p>Une table d’hôte en bord de mer, à base de produits du terroir et de fruits de mer. Elle vous accueille uniquement sur réservation.</p>
+      </div>
+      <div class="split">
+        <div class="dishes">
+          <figure class="wide"><img src="img/salle.jpg" width="1200" height="568" alt="Tables dressées sous l’abri du gîte" loading="lazy"></figure>
+          <figure><img src="img/trocas.jpg" width="800" height="800" alt="Plat de salade de trocas" loading="lazy"><figcaption>Salade de trocas</figcaption></figure>
+          <figure><img src="img/sardines.jpg" width="800" height="800" alt="Plat de salade de sardines" loading="lazy"><figcaption>Salade de sardines</figcaption></figure>
+          <figure><img src="img/poisson.jpg" width="800" height="800" alt="Plat de salade de poisson" loading="lazy"><figcaption>Salade de poisson</figcaption></figure>
+        </div>
+        <div>
+          <dl class="facts">
+            <div><dt>Petit déjeuner, de 7&nbsp;h à 9&nbsp;h</dt><dd><span class="num">1&nbsp;000&nbsp;F</span></dd></div>
+            <div><dt>Menu adulte</dt><dd><span class="num">3&nbsp;000&nbsp;F</span></dd></div>
+            <div><dt>Menu enfant, de 5 à 10&nbsp;ans</dt><dd><span class="num">1&nbsp;500&nbsp;F</span></dd></div>
+            <div><dt>Bougna, la part</dt><dd><span class="num">3&nbsp;500&nbsp;F</span></dd></div>
+          </dl>
+          <p class="small">Le dîner est servi à 19&nbsp;h&nbsp;30. Merci de nous signaler vos allergies ou vos intolérances au moment de réserver.</p>
+          <a class="btn solid" href="#reserver" data-v="2">Réserver un repas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="camping" aria-labelledby="camping-t">
+    <div class="wrap">
+      <div class="head"><h2 id="camping-t">Camping et activités</h2></div>
+      <div class="two">
+        <div class="tile">
+          <h3>Le camping</h3>
+          <p>Vous plantez votre tente sur les emplacements du gîte, avec vue sur la mer. Vous pouvez commander vos repas à la table d’hôte.</p>
+          <dl class="facts">
+            <div><dt>Adulte, par jour</dt><dd><span class="num">1&nbsp;000&nbsp;F</span></dd></div>
+            <div><dt>Enfant de 5 à 10&nbsp;ans, par jour</dt><dd><span class="num">500&nbsp;F</span></dd></div>
+            <div><dt>Taxe de séjour</dt><dd>incluse</dd></div>
+          </dl>
+          <a class="btn line" href="#reserver" data-v="1">Réserver un emplacement</a>
+        </div>
+        <div class="tile">
+          <h3>Les activités à la tribu</h3>
+          <p>La famille vous fait découvrir la tribu et son savoir-faire&nbsp;:</p>
+          <ul>
+            <li>visite de la tribu et des champs vivriers</li>
+            <li>initiation au lancer d’épervier</li>
+            <li>préparation du bougna</li>
+            <li>tressage</li>
+          </ul>
+          <p>Demandez le tarif en réservant. L’office de tourisme de Hienghène propose aussi de nombreuses activités, au <a class="tel" href="tel:+687424357">42&nbsp;43&nbsp;57</a>.</p>
+          <a class="btn line" href="#reserver" data-v="3">Demander une activité</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-t">
+    <div class="wrap">
+      <div class="head"><h2 id="contact-t">Contact et accès</h2></div>
+      <div class="contact">
+        <div class="panel">
+          <h3>Téléphone</h3>
+          <p class="big"><a class="tel" href="tel:+687839162">83&nbsp;91&nbsp;62</a></p>
+          <p>Aussi au <a class="tel" href="tel:+687532487">53&nbsp;24&nbsp;87</a></p>
+          <p>Tous les jours, de 6&nbsp;h à 18&nbsp;h, toute l’année.</p>
+          <a class="btn solid" href="tel:+687839162">Appeler le gîte</a>
+        </div>
+        <div class="panel">
+          <h3>E-mail et Facebook</h3>
+          <p class="lien"><a href="mailto:jeanyvespoadjaoo@gmail.com">jeanyvespoadjaoo<wbr>@gmail.com</a></p>
+          <p class="lien"><a href="https://www.facebook.com/GiteHoulomene2020">Page Facebook du gîte Houlo-Men</a></p>
+        </div>
+        <div class="panel">
+          <h3>Accès et infos pratiques</h3>
+          <p>Tribu de Ouanpouès, 98815 Hienghène</p>
+          <p>Le gîte se trouve à 8&nbsp;km au nord du village de Hienghène, au bord de la plage.</p>
+          <p>Paiement par chèque ou en espèces. Les animaux sont acceptés, en laisse.</p>
+          <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=-20.647119,164.913924">Voir l’itinéraire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b>Gîte Houlo-Men</b> · Tribu de Ouanpouès, Hienghène</span>
+    <span><a href="https://www.facebook.com/GiteHoulomene2020">Facebook</a> · Photos&nbsp;: Gîte Houlo-Men</span>
+    <span>Site réalisé par <a href="https://kazao.nc">Kazao</a></span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn line" href="tel:+687839162">Appeler</a>
+  <a class="btn solid" href="#reserver">Réserver</a>
+</div>
+
+<script>
+  document.getElementById('resa').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var sent = document.getElementById('sent');
+    sent.textContent = "Ceci est une maquette\u00a0: sur le site final, votre demande arrivera directement dans la boîte mail du gîte Houlo-Men.";
+    sent.scrollIntoView({block:'nearest'});
+  });
+  document.querySelectorAll('a[data-v]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('quoi').selectedIndex = +a.dataset.v; });
+  });
+</script>
+</body>
+</html>
